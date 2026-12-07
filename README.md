@@ -30,6 +30,16 @@ La ISO incluye los paquetes necesarios para la sesión live y la instalación. *
 - **Arch y KDE Plasma:** ejecuta `sudo pacman -Syu` para actualizar Plasma, KWin, el kernel Zen y los demás paquetes de los repositorios oficiales.
 - **AUR:** aplica en Pamac las actualizaciones de SilentSDDM, Brave, Heroic y otros paquetes del AUR. La ISO trae habilitadas las opciones **AUR** y **Buscar actualizaciones del AUR**. El fondo Ventura se conserva al actualizar el tema.
 
+## Arranque dual
+
+Arranca la ISO en el mismo modo que Windows, normalmente UEFI. En **Particiones**, Calamares muestra **Instalar junto a** cuando detecta una partición compatible con la instalación en paralelo. Comprueba en el resumen qué particiones va a cambiar antes de confirmar.
+
+Si la opción no aparece, puedes liberar espacio desde Administración de discos de Windows y dejarlo sin asignar. Haz una copia de seguridad antes de redimensionar. Si usas BitLocker, guarda la clave de recuperación y reduce la partición desde Windows. Apaga Windows por completo y desactiva el inicio rápido antes de acceder a sus particiones desde Linux.
+
+En **Particionado manual**, crea la raíz de GoldArch (`/`) en el espacio libre. En UEFI, monta la partición EFI existente en `/boot/efi` **sin formatearla**. GoldArch instala su propio GRUB y muestra su menú durante cinco segundos. Añade Windows cuando `os-prober` lo detecta. Windows Boot Manager también puede seguir disponible en el menú UEFI.
+
+Si ya usas el GRUB de otra distribución y quieres conservarlo como menú principal en **UEFI**, selecciona esa distribución en el menú de arranque del firmware. Desde allí, habilita `os-prober` y regenera el menú con la herramienta de esa distribución. En Debian o Ubuntu puedes usar `sudo update-grub` después de instalar y habilitar `os-prober`. Calamares conserva los archivos de los cargadores EFI existentes. En BIOS, instalar GRUB en el mismo disco puede sustituir el código de arranque del otro GRUB.
+
 ## Cómo construir la ISO
 
 `mkarchiso` necesita las herramientas de Arch (pacman, etc.), así que hay que construirla en un entorno Arch. **No hace falta instalar Arch**: sirve un contenedor.

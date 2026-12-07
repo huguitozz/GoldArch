@@ -69,8 +69,8 @@ if [[ -f /etc/default/grub ]]; then
   sed -i -e 's|^GRUB_DISTRIBUTOR=.*|GRUB_DISTRIBUTOR="Gold Arch"|' \
          -e 's|^GRUB_CMDLINE_LINUX_DEFAULT=.*|GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=3 zswap.enabled=0 nowatchdog"|' \
          /etc/default/grub
-  sed -i '/^#\?GRUB_DISABLE_OS_PROBER/d' /etc/default/grub
-  echo 'GRUB_DISABLE_OS_PROBER=false' >> /etc/default/grub
+  sed -i -E '/^[[:space:]]*#?[[:space:]]*GRUB_(DISABLE_OS_PROBER|TIMEOUT_STYLE|TIMEOUT)=/d' /etc/default/grub
+  printf '%s\n' 'GRUB_DISABLE_OS_PROBER=false' 'GRUB_TIMEOUT_STYLE=menu' 'GRUB_TIMEOUT=5' >> /etc/default/grub
   # Menú de GRUB en tonos dorados (amarillo es lo más cercano en los 16 colores de GRUB)
   sed -i '/^GRUB_COLOR_\(NORMAL\|HIGHLIGHT\)/d' /etc/default/grub
   # Fondo Ventura en /boot, junto a los archivos que lee GRUB.
