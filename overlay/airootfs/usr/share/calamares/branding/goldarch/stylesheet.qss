@@ -1,0 +1,86 @@
+QWidget#mainApp, QMainWindow, QDialog, QStackedWidget, QQuickWidget {
+    background-color: #17191d;
+    color: #f0edf0;
+}
+
+QLabel, QCheckBox, QRadioButton, QGroupBox {
+    color: #f0edf0;
+}
+
+QToolTip {
+    background-color: #292b31;
+    color: #fff3d4;
+    border: 1px solid #49444a;
+}
+
+QPushButton, QToolButton {
+    background-color: #262930;
+    color: #f0edf0;
+    border: 1px solid #434650;
+    border-radius: 6px;
+    padding: 6px 12px;
+}
+
+QPushButton:hover, QToolButton:hover {
+    background-color: #343139;
+    border-color: #9c7538;
+}
+
+QPushButton:focus, QToolButton:focus {
+    border-color: #eeb649;
+}
+
+QPushButton:default {
+    background-color: #eeb649;
+    color: #18130d;
+    border-color: #eeb649;
+    font-weight: 600;
+}
+
+QPushButton:default:hover {
+    background-color: #f6c469;
+}
+
+QPushButton:disabled, QToolButton:disabled {
+    background-color: #202227;
+    color: #92939c;
+    border-color: #363943;
+}
+
+QProgressBar {
+    background-color: #292c33;
+    color: #f0edf0;
+    border: 1px solid #454852;
+    border-radius: 4px;
+    text-align: center;
+}
+
+QProgressBar::chunk {
+    background-color: #eeb649;
+    border-radius: 3px;
+}
+
+QComboBox, QLineEdit, QSpinBox {
+    background-color: #24272d;
+    color: #f0edf0;
+    border: 1px solid #474954;
+    border-radius: 4px;
+    padding: 4px 8px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: #24272d;
+    color: #f0edf0;
+    selection-background-color: #584224;
+    selection-color: #fff3d4;
+}
+
+#slideshow {
+    background-color: #17191d;
+    border: 0;
+}
+
+#slideshow QTabWidget::pane {
+    border: 0;
+    background-color: #17191d;
+}
