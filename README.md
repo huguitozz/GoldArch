@@ -18,7 +18,7 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 | Rendimiento | ZRAM (zstd, la mitad de la RAM, máx. 8 GB), `sysctl` para zram y juegos, planificador de E/S por tipo de disco, `earlyoom`, `fstrim.timer`, `reflector.timer`, `nowatchdog` y `zswap` desactivado |
 | Portátil / PC | Al instalar se detecta el tipo de equipo y se activa **TLP** en portátiles. En el primer inicio de sesión se pregunta de nuevo para confirmarlo. Se cambia cuando quieras con `goldarch-perfil laptop` o `goldarch-perfil desktop` |
 | Gaming | Steam, Lutris, Heroic Games Launcher, Wine, GameMode, MangoHud, Gamescope, Vulkan 32 y 64 bits, `vm.max_map_count` alto |
-| NVIDIA | `sudo goldarch-nvidia` (módulos abiertos con DKMS; GPUs Turing y posteriores) |
+| NVIDIA | En el primer inicio detecta tarjetas compatibles y ofrece instalar `nvidia-open-dkms` para Zen. También se puede iniciar con `sudo goldarch-nvidia` |
 | Apps | Brave, Discord, Dolphin, Kitty, Konsole, Kate, Okular, Gwenview, Spectacle, **Pamac** (gestor gráfico: pacman y AUR; sin Snap), mpv |
 
 ## Instalación y actualizaciones
@@ -98,6 +98,10 @@ overlay/
 El particionado automático con LUKS queda deshabilitado hasta validar el arranque de la raíz cifrada. En UEFI, la instalación de GRUB usa su propia entrada y conserva el cargador de respaldo de la ESP.
 - Brisa oscuro se configura en `/etc/xdg/kdeglobals`. Durante la compilación, `customize_airootfs.sh` instala `layout.js` como disposición inicial del tema para la sesión live y las nuevas cuentas.
 
+## Controlador NVIDIA
+
+En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos gráficos NVIDIA por PCI. Si reconoce un chip compatible, ofrece instalar el controlador abierto y pide autorización de administrador. Se necesita conexión porque el proceso actualiza el sistema e instala el driver con las cabeceras de Zen. Si la tarjeta es antigua o no se reconoce con seguridad, muestra el modelo y deja la elección del controlador al usuario.
+
 ## Personalizar
 
 - **Nombre y branding:** `build.sh` (`iso_name`), `overlay/airootfs/etc/os-release`, `usr/share/calamares/branding/goldarch/`.
@@ -111,7 +115,6 @@ El particionado automático con LUKS queda deshabilitado hasta validar el arranq
 ## Pendiente / ideas
 
 - Repetir las pruebas de la ISO actual en BIOS y UEFI, y validar el arranque dual.
-- Detección e instalación automática de NVIDIA.
 
 ## Paquetes AUR locales (`local-aur/`)
 

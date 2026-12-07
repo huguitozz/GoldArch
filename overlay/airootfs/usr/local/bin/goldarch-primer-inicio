@@ -7,20 +7,25 @@ exec >>"$HOME/.cache/goldarch-primer-inicio.log" 2>&1
 set -x
 
 FLAG="$HOME/.config/goldarch/primer-inicio-hecho"
-[[ -e $FLAG ]] && exit 0
-mkdir -p "$(dirname "$FLAG")"
+NVIDIA_FLAG="$HOME/.config/goldarch/nvidia-oferta-hecha"
+[[ -e $FLAG && -e $NVIDIA_FLAG ]] && exit 0
 
-# En la sesión live no hace falta preguntar por el perfil de energía
-if [[ $USER == live ]]; then
-  touch "$FLAG"
+# Solo en el sistema instalado; también funciona si el usuario se llama live.
+if [[ $(< /proc/cmdline) == *archisobasedir=* ]]; then
   exit 0
 fi
+mkdir -p "$(dirname "$FLAG")"
 
-# Esperar a que Plasma esté listo para mostrar el diálogo
+# Esperar a que Plasma esté listo para mostrar los diálogos.
 for _ in $(seq 1 60); do
   qdbus6 org.kde.plasmashell >/dev/null 2>&1 && break
   sleep 1
 done
+
+if [[ ! -e $NVIDIA_FLAG ]] && /usr/local/bin/goldarch-nvidia --offer; then
+  touch "$NVIDIA_FLAG"
+fi
+[[ -e $FLAG ]] && exit 0
 
 detectado=$(/usr/local/bin/goldarch-perfil --detect)
 on_p=off; on_s=off
