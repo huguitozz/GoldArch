@@ -2,7 +2,7 @@
 
 Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gaming, con Brisa oscuro y un dock de aplicaciones.
 
-> **Estado: en desarrollo.** Una versión anterior ya se ha instalado en una máquina virtual. Los cambios recientes del instalador y el tema de inicio de sesión siguen pendientes de una prueba de arranque con la ISO actual.
+> **Estado: en desarrollo.** Una versión anterior ya se ha instalado en una máquina virtual. El instalador oscuro se ha comprobado con Calamares en una prueba sin escritura en disco. Queda por probar el conjunto de cambios desde la ISO actual.
 
 <p align="center"><img src="docs/logo.png" width="420" alt="Gold Arch"></p>
 
@@ -23,7 +23,7 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 
 ## Instalación y actualizaciones
 
-La ISO incluye los paquetes necesarios para la sesión live y la instalación. **SilentSDDM y el fondo Ventura funcionan sin conexión** una vez creada la ISO. Calamares copia el sistema incluido en la imagen. Durante la instalación muestra una captura de GoldArch detrás de los mensajes de progreso.
+La ISO incluye los paquetes necesarios para la sesión live y la instalación. **SilentSDDM y el fondo Ventura funcionan sin conexión** una vez creada la ISO. Calamares copia el sistema incluido en la imagen. Durante la instalación muestra una captura de GoldArch sobre un fondo oscuro, con el texto de progreso sobre un degradado.
 
 ![Escritorio de GoldArch que se muestra durante la instalación](overlay/airootfs/usr/share/calamares/branding/goldarch/desktop-preview.png)
 
@@ -133,9 +133,11 @@ Si algún PKGBUILD del AUR no empaqueta bien en contenedor, puedes poner una cop
 - **Un paquete opcional no compiló:** lo verás como `AVISO` en la salida de `build-local-repo.sh`. Puedes reintentar solo con `sudo rm -rf repo build-aur` y volver a lanzar el proceso, o dejar la ISO sin él.
 - **Error de Calamares `Failed to load preset ... linux.preset`:** corregido con `etc/calamares/modules/initcpio.conf` (`kernel: linux-zen`).
 
-## Pantalla de arranque
+## Menú de GRUB y pantalla de arranque
 
-Plymouth muestra el logo de Gold Arch sobre negro en la ISO live y en las instalaciones nuevas. Pulsa **Esc** durante la pantalla gráfica para ver los mensajes de arranque. Para iniciar una vez en modo texto, puedes editar la entrada de arranque y quitar el parámetro `splash`.
+En las instalaciones nuevas, **GRUB usa Ventura oscuro** como fondo del menú gráfico. Calamares coloca la imagen en `/boot/grub/ventura.jpg` antes de generar la configuración de GRUB.
+
+Después del menú, Plymouth muestra el logo de Gold Arch sobre negro en la ISO live y en las instalaciones nuevas. Pulsa **Esc** durante la pantalla gráfica para ver los mensajes de arranque. Para iniciar una vez en modo texto, puedes editar la entrada de arranque y quitar el parámetro `splash`.
 
 ## Actualizaciones de SilentSDDM
 

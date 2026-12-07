@@ -73,10 +73,12 @@ if [[ -f /etc/default/grub ]]; then
   echo 'GRUB_DISABLE_OS_PROBER=false' >> /etc/default/grub
   # Menú de GRUB en tonos dorados (amarillo es lo más cercano en los 16 colores de GRUB)
   sed -i '/^GRUB_COLOR_\(NORMAL\|HIGHLIGHT\)/d' /etc/default/grub
-  # Fondo de GRUB con el logo
-  if [[ -f /usr/share/goldarch/grub.png ]]; then
-    sed -i '/^#\?GRUB_BACKGROUND/d' /etc/default/grub
-    echo 'GRUB_BACKGROUND="/usr/share/goldarch/grub.png"' >> /etc/default/grub
+  # Fondo Ventura en /boot, junto a los archivos que lee GRUB.
+  grub_wallpaper=/usr/share/wallpapers/VenturaDark/contents/images/2048x1152.jpg
+  if [[ -f $grub_wallpaper ]]; then
+    install -Dm0644 "$grub_wallpaper" /boot/grub/ventura.jpg
+    sed -i '/^#\?GRUB_BACKGROUND=/d' /etc/default/grub
+    echo 'GRUB_BACKGROUND="/boot/grub/ventura.jpg"' >> /etc/default/grub
   fi
   printf 'GRUB_COLOR_NORMAL="light-gray/black"\nGRUB_COLOR_HIGHLIGHT="yellow/black"\n' >> /etc/default/grub
 fi
