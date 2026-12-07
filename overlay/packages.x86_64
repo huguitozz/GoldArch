@@ -135,6 +135,8 @@ flatpak
 discover
 packagekit-qt6
 base-devel
+libreoffice-still
+libreoffice-still-es
 fwupd
 discord
 mpv
