@@ -2,7 +2,7 @@
 
 Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gaming, con Brisa oscuro y un dock de aplicaciones.
 
-> **Estado: v0.1, sin probar.** El proyecto se escribió sin poder compilar ni arrancar la ISO. Espera tener que ajustar cosas en las primeras compilaciones (nombres de paquetes, IDs de tema, configuración de Calamares). Prueba siempre en una VM antes de instalar en hardware real.
+> **Estado: en desarrollo.** Una versión anterior ya se ha instalado en una máquina virtual. Los cambios recientes del instalador y el tema de inicio de sesión siguen pendientes de una prueba de arranque con la ISO actual.
 
 <p align="center"><img src="docs/logo.png" width="420" alt="Gold Arch"></p>
 
@@ -14,12 +14,21 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 | Escritorio | KDE Plasma 6 (Wayland), SDDM |
 | Estética | Tema Brisa oscuro de KDE Plasma, con iconos y controles de ventana de Brisa. El panel superior reúne el menú, la bandeja del sistema y el reloj |
 | Dock | Panel nativo de Plasma, flotante y centrado, con aplicaciones ancladas y abiertas. Se aparta cuando una ventana lo cubre |
-| Instalador | Calamares (gráfico), BIOS y UEFI, GRUB con `os-prober` (detecta Windows) |
+| Instalador | Calamares gráfico, instalación sin conexión, BIOS y UEFI. GRUB usa `os-prober` para detectar otros sistemas como Windows |
 | Rendimiento | ZRAM (zstd, la mitad de la RAM, máx. 8 GB), `sysctl` para zram y juegos, planificador de E/S por tipo de disco, `earlyoom`, `fstrim.timer`, `reflector.timer`, `nowatchdog` y `zswap` desactivado |
 | Portátil / PC | Al instalar se detecta el tipo de equipo y se activa **TLP** en portátiles. En el primer inicio de sesión se pregunta de nuevo para confirmarlo. Se cambia cuando quieras con `goldarch-perfil laptop` o `goldarch-perfil desktop` |
 | Gaming | Steam, Lutris, Heroic Games Launcher, Wine, GameMode, MangoHud, Gamescope, Vulkan 32 y 64 bits, `vm.max_map_count` alto |
 | NVIDIA | `sudo goldarch-nvidia` (módulos abiertos con DKMS; GPUs Turing y posteriores) |
 | Apps | Brave, Discord, Dolphin, Kitty, Konsole, Kate, Okular, Gwenview, Spectacle, **Pamac** (gestor gráfico: pacman y AUR; sin Snap), mpv |
+
+## Instalación y actualizaciones
+
+La ISO incluye los paquetes necesarios para la sesión live y la instalación. **SilentSDDM y el fondo Ventura funcionan sin conexión** una vez creada la ISO. Calamares copia el sistema incluido en la imagen. Durante la instalación muestra una captura de GoldArch detrás de los mensajes de progreso.
+
+![Escritorio de GoldArch que se muestra durante la instalación](overlay/airootfs/usr/share/calamares/branding/goldarch/desktop-preview.png)
+
+- **Arch y KDE Plasma:** ejecuta `sudo pacman -Syu` para actualizar Plasma, KWin, el kernel Zen y los demás paquetes de los repositorios oficiales.
+- **AUR:** aplica en Pamac las actualizaciones de SilentSDDM, Brave, Heroic y otros paquetes del AUR. La ISO trae habilitadas las opciones **AUR** y **Buscar actualizaciones del AUR**. El fondo Ventura se conserva al actualizar el tema.
 
 ## Cómo construir la ISO
 
@@ -41,7 +50,7 @@ bash scripts/build-in-container.sh
 **Opción B: en Arch**
 
 ```bash
-# 1) Prepara Calamares, Pamac, Brave y Heroic del AUR en un repo local.
+# 1) Prepara en un repositorio local los paquetes del AUR de aur-packages.txt.
 #    Como usuario normal, NO root. Instala cada paquete en tu sistema (ver nota abajo).
 bash scripts/build-local-repo.sh
 
@@ -62,7 +71,6 @@ run_archiso -u -i out/goldarch-*.iso
 - Si falla la compilación de algún paquete obligatorio del AUR, mira `aur-packages.txt` (prueba la variante `-git`). `build-local-repo.sh` comprueba antes de compilar que existan.
 - Si `makepkg` falla con `mv: cannot stat '...file.part'`, suele ser un `.curlrc` con `-O` o una descarga a medias. Los scripts ya usan `CURL_HOME` limpio y reintentan 3 veces.
 - `build-local-repo.sh` instala los paquetes compilados en tu sistema porque los siguientes los necesitan como dependencia. Hazlo mejor dentro de una VM o contenedor de Arch.
-- Los paquetes del AUR del repo local **no se actualizan solos** en el sistema instalado: recompila la ISO o instálalos a mano.
 
 ## Estructura
 
@@ -94,7 +102,6 @@ El particionado automático con LUKS queda deshabilitado hasta validar el arranq
 
 - **Nombre y branding:** `build.sh` (`iso_name`), `overlay/airootfs/etc/os-release`, `usr/share/calamares/branding/goldarch/`.
 - **Paquetes:** `overlay/packages.x86_64` (obligatorios) y `overlay/packages.optional` (AUR opcionales).
-- **Otro tema:** cambia los paquetes `colloid-*` en `aur-packages.txt` y `packages.optional`, y ajusta la búsqueda en `goldarch-primer-inicio`.
 - **ZRAM:** `overlay/airootfs/etc/systemd/zram-generator.conf`.
 - **Inicio de sesión:** SDDM usa [SilentSDDM](https://github.com/uiriansan/SilentSDDM) del AUR, con Ventura oscuro tanto en la portada del tema como al introducir la contraseña. La sesión live conserva el acceso automático, así que el tema se ve al cerrar sesión.
 - **Fondos:** Ventura oscuro es el fondo inicial de la sesión live y de las nuevas cuentas. Gold Arch, con el logo reducido, está disponible en el selector de fondos de Plasma.
@@ -103,10 +110,8 @@ El particionado automático con LUKS queda deshabilitado hasta validar el arranq
 
 ## Pendiente / ideas
 
-- Probar y depurar la primera ISO real (instalación BIOS y UEFI, dual boot).
-- Fondo de pantalla, logo y tema de GRUB propios.
+- Repetir las pruebas de la ISO actual en BIOS y UEFI, y validar el arranque dual.
 - Detección e instalación automática de NVIDIA.
-- Repo propio para recibir actualizaciones de los paquetes del AUR.
 
 ## Paquetes AUR locales (`local-aur/`)
 
@@ -137,8 +142,7 @@ construir la ISO. SDDM lee los ajustes de GoldArch en
 para la portada y la entrada de contraseña. El fondo y la configuración los
 aporta la ISO por separado y quedan disponibles al actualizar el tema.
 
-Para actualizar el tema y las fuentes, habilita **AUR** y **Buscar actualizaciones
-del AUR** en Pamac y aplica las actualizaciones que ofrezca.
+Para actualizar el tema y las fuentes, aplica las actualizaciones que ofrezca Pamac. El tema viene en la ISO, así que la conexión se necesita al construirla y al buscar actualizaciones, no al instalar GoldArch.
 
 Si el sistema ya tiene instalado el antiguo `goldarch-silent-theme`, sal del
 entorno gráfico o mantén abierta una consola de texto durante el cambio.
