@@ -17,5 +17,6 @@ pamac-aur
 brave-bin
 heroic-games-launcher-bin
 
-# Tema local con versión registrada en pacman.
-goldarch-silent-theme
+# Fuentes requeridas por el tema de SDDM del AUR.
+redhat-fonts
+sddm-silent-theme

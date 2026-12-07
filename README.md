@@ -96,7 +96,7 @@ El particionado automático con LUKS queda deshabilitado hasta validar el arranq
 - **Paquetes:** `overlay/packages.x86_64` (obligatorios) y `overlay/packages.optional` (AUR opcionales).
 - **Otro tema:** cambia los paquetes `colloid-*` en `aur-packages.txt` y `packages.optional`, y ajusta la búsqueda en `goldarch-primer-inicio`.
 - **ZRAM:** `overlay/airootfs/etc/systemd/zram-generator.conf`.
-- **Inicio de sesión:** SDDM usa [SilentSDDM 1.5.1](https://github.com/uiriansan/SilentSDDM), con Ventura oscuro tanto en la portada del tema como al introducir la contraseña. La sesión live conserva el acceso automático, así que el tema se ve al cerrar sesión.
+- **Inicio de sesión:** SDDM usa [SilentSDDM](https://github.com/uiriansan/SilentSDDM) del AUR, con Ventura oscuro tanto en la portada del tema como al introducir la contraseña. La sesión live conserva el acceso automático, así que el tema se ve al cerrar sesión.
 - **Fondos:** Ventura oscuro es el fondo inicial de la sesión live y de las nuevas cuentas. Gold Arch, con el logo reducido, está disponible en el selector de fondos de Plasma.
 - **Dock y barra:** `overlay/airootfs/usr/share/goldarch/layout.js`.
 - **Pasos del instalador:** `overlay/airootfs/etc/calamares/settings.conf`.
@@ -131,32 +131,20 @@ Plymouth muestra el logo de Gold Arch sobre negro en la ISO live y en las instal
 
 ## Actualizaciones de SilentSDDM
 
-La ISO instala `goldarch-silent-theme` como paquete. El fondo Ventura y el archivo
-`configs/default.conf.user` se instalan por separado, así que las actualizaciones
-del paquete no los sobrescriben.
+GoldArch instala `sddm-silent-theme` y su dependencia `redhat-fonts` desde el AUR al
+construir la ISO. SDDM lee los ajustes de GoldArch en
+`/usr/share/sddm/themes/silent/configs/default.conf.user`: ahí se elige Ventura
+para la portada y la entrada de contraseña. El fondo y la configuración los
+aporta la ISO por separado y quedan disponibles al actualizar el tema.
 
-El workflow **SilentSDDM** comprueba semanalmente la última versión de upstream.
-Para publicar una versión, revisa y actualiza `local-aur/goldarch-silent-theme/theme/`,
-las fuentes si cambian y `pkgver`/`pkgrel`. Mantén la ruta `configs/default.conf`
-para que SDDM siga encontrando la configuración de GoldArch. Ejecuta el workflow
-manualmente desde `main` para construir y firmar el paquete.
+Para actualizar el tema y las fuentes, habilita **AUR** y **Buscar actualizaciones
+del AUR** en Pamac y aplica las actualizaciones que ofrezca.
 
-Antes de la primera publicación, configura en GitHub Actions el secreto
-`GOLDARCH_PACMAN_SIGNING_KEY` con una clave privada dedicada a firmar paquetes,
-exportada en formato ASCII y apta para firma no interactiva. Guarda una copia
-segura y comprueba la huella de su clave pública fuera del canal de descarga.
-
-Tras la primera publicación, importa la clave pública `goldarch.asc` de la
-release `pacman`, verifica su huella y fírmala localmente con `pacman-key`.
-Añade a `/etc/pacman.conf`, después de los repositorios oficiales:
-
-```ini
-[goldarch]
-SigLevel = Required
-Server = https://github.com/huguitozz/GoldArch/releases/download/pacman
-```
-
-A partir de ahí, `sudo pacman -Syu` actualizará el tema cuando haya una versión
-más reciente publicada. Las instalaciones anteriores al empaquetado ya tienen
-los archivos del tema sin propietario en pacman. Haz una copia de ese tema y
-migra sus archivos antes de instalar el paquete para evitar conflictos.
+Si el sistema ya tiene instalado el antiguo `goldarch-silent-theme`, sal del
+entorno gráfico o mantén abierta una consola de texto durante el cambio.
+Comprueba con `pacman -Q goldarch-silent-theme` si usas ese paquete. Si aparece,
+retíralo con `sudo pacman -R goldarch-silent-theme` e instala `sddm-silent-theme`
+desde el AUR con Pamac o tu gestor de AUR. El fondo `ventura.jpg` y el archivo
+`default.conf.user` se conservan al retirar el paquete anterior. Las versiones
+más antiguas que copiaban Silent directamente desde la ISO requieren retirar
+primero los archivos antiguos del tema que colisionen con el paquete del AUR.
