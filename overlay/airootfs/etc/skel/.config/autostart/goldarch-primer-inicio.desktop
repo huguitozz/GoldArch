@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Gold Arch: primer inicio
+Exec=/usr/local/bin/goldarch-primer-inicio
+Icon=goldarch
+Terminal=false
+X-KDE-autostart-after=panel

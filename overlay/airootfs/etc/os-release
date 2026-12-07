@@ -1,0 +1,8 @@
+NAME="Gold Arch"
+PRETTY_NAME="Gold Arch"
+ID=goldarch
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="38;2;212;175;55"
+HOME_URL="https://github.com/"
+LOGO=goldarch

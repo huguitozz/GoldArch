@@ -1,0 +1,3 @@
+# Fuerza finales de línea LF: los scripts rompen si Git en Windows los convierte a CRLF
+* text=auto eol=lf
+*.svg text eol=lf

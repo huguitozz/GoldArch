@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Instala el driver NVIDIA (módulos abiertos, DKMS para el kernel zen).
+# Sirve para GPUs Turing (GTX 16xx / RTX 20xx) y posteriores.
+# Para GPUs anteriores (GTX 10xx y menos) necesitas un driver legacy del AUR.
+set -euo pipefail
+
+[[ $EUID -eq 0 ]] || exec sudo "$(readlink -f "$0")" "$@"
+
+if ! lspci | grep -qi nvidia; then
+  echo "No se detecta ninguna GPU NVIDIA." >&2
+  exit 1
+fi
+
+pacman -S --needed linux-zen-headers nvidia-open-dkms nvidia-utils lib32-nvidia-utils nvidia-settings
+echo "options nvidia_drm modeset=1 fbdev=1" > /etc/modprobe.d/nvidia.conf
+mkinitcpio -P
+echo "Listo. Reinicia para cargar el driver."

@@ -1,0 +1,21 @@
+# Paquetes del AUR que se compilan en orden (las dependencias primero).
+# Si existe local-aur/<nombre>/PKGBUILD se usa ese en lugar del AUR.
+#
+# Una línea que empieza por "?" es OPCIONAL: si falla su descarga o su compilación se avisa y
+# se sigue. build.sh solo mete en la ISO los opcionales que se hayan compilado (overlay/packages.optional).
+
+ckbcomp
+calamares
+
+# Pamac 12: libpamac-aur + pamac-aur (mismas versiones).
+# libpamac-flatpak es 11.7 y rompe pamac-cli 12 ("need >=12.0 found 11.7.4").
+# libpamac-full 12 arrastra snapd. Flathub sigue disponible con el paquete flatpak.
+libpamac-aur
+pamac-aur
+
+# Navegador y launcher precompilados del AUR.
+brave-bin
+heroic-games-launcher-bin
+
+# Tema local con versión registrada en pacman.
+goldarch-silent-theme

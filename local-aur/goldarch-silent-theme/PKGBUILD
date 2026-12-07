@@ -1,0 +1,17 @@
+pkgname=goldarch-silent-theme
+pkgver=1.5.1
+pkgrel=1
+pkgdesc='SilentSDDM theme for GoldArch'
+arch=('any')
+url='https://github.com/uiriansan/SilentSDDM'
+license=('GPL-3.0-or-later' 'OFL-1.1')
+depends=('sddm' 'qt6-declarative' 'qt6-svg' 'qt6-virtualkeyboard'
+         'qt6-multimedia-ffmpeg' 'qt6-imageformats')
+
+package() {
+    install -d "$pkgdir/usr/share/sddm/themes/silent" "$pkgdir/usr/share/fonts/goldarch-silent"
+    cp -R "$startdir/theme/." "$pkgdir/usr/share/sddm/themes/silent/"
+    install -m0644 "$startdir/fonts/"*.ttf "$pkgdir/usr/share/fonts/goldarch-silent/"
+    install -Dm0644 "$startdir/theme/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+    install -Dm0644 "$startdir/fonts/OFL.txt" "$pkgdir/usr/share/licenses/$pkgname/OFL.txt"
+}

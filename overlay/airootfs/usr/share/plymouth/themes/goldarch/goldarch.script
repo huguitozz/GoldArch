@@ -1,0 +1,69 @@
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+logo_image = Image("logo.png");
+logo_size = logo_image.GetWidth();
+if (logo_size > Window.GetWidth() * 0.30)
+    logo_size = Window.GetWidth() * 0.30;
+if (logo_size > Window.GetHeight() * 0.36)
+    logo_size = Window.GetHeight() * 0.36;
+logo_image = logo_image.Scale(logo_size, logo_size);
+logo = Sprite(logo_image);
+logo.SetX(Window.GetX() + (Window.GetWidth() - logo_size) / 2);
+logo_y = Window.GetY() + (Window.GetHeight() - logo_size) / 2;
+logo.SetY(logo_y);
+
+status = Sprite();
+status.SetY(logo_y + logo_size + 16);
+question_active = 0;
+boot_message = "";
+
+fun status_text(text) {
+    if (text == "") {
+        status.SetOpacity(0);
+    } else {
+        image = Image.Text(text, 0.9, 0.9, 0.9);
+        status.SetImage(image);
+        status.SetX(Window.GetX() + (Window.GetWidth() - image.GetWidth()) / 2);
+        status.SetOpacity(1);
+    }
+}
+
+fun display_normal() {
+    global.question_active = 0;
+    status_text(boot_message);
+}
+
+fun display_message(message) {
+    global.boot_message = message;
+    if (!question_active)
+        status_text(message);
+}
+
+fun hide_message(message) {
+    if (boot_message == message) {
+        global.boot_message = "";
+        if (!question_active)
+            status_text("");
+    }
+}
+
+fun display_password(prompt, bullets) {
+    global.question_active = 1;
+    masked = "";
+    for (i = 0; i < bullets; i++)
+        masked = masked + "*";
+    status_text(prompt + " " + masked);
+}
+
+fun display_question(prompt, answer) {
+    global.question_active = 1;
+    status_text(prompt + " " + answer);
+}
+
+status.SetOpacity(0);
+Plymouth.SetDisplayNormalFunction(display_normal);
+Plymouth.SetDisplayMessageFunction(display_message);
+Plymouth.SetHideMessageFunction(hide_message);
+Plymouth.SetDisplayPasswordFunction(display_password);
+Plymouth.SetDisplayQuestionFunction(display_question);

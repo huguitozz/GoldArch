@@ -1,0 +1,57 @@
+#!/usr/bin/env bash
+# Configura el perfil del equipo: portátil (activa TLP) o sobremesa.
+#   goldarch-perfil laptop|desktop|auto [--offline]
+#   goldarch-perfil --detect            (solo imprime laptop o desktop)
+set -euo pipefail
+
+detectar() {
+  local ct=0
+  [[ -r /sys/class/dmi/id/chassis_type ]] && ct=$(< /sys/class/dmi/id/chassis_type)
+  case "$ct" in
+    8|9|10|11|14|30|31|32) echo laptop; return ;;
+  esac
+  if compgen -G "/sys/class/power_supply/BAT*" >/dev/null; then
+    echo laptop
+  else
+    echo desktop
+  fi
+}
+
+[[ $# -ge 1 ]] || { echo "Uso: goldarch-perfil laptop|desktop|auto [--offline] | --detect" >&2; exit 1; }
+modo=$1
+
+if [[ $modo == --detect ]]; then
+  detectar
+  exit 0
+fi
+
+# Necesita root: pide permisos gráficos si hace falta
+if [[ $EUID -ne 0 ]]; then
+  exec pkexec "$(readlink -f "$0")" "$@"
+fi
+
+NOW=--now
+for a in "$@"; do [[ $a == --offline ]] && NOW=""; done
+
+[[ $modo == auto ]] && modo=$(detectar)
+mkdir -p /etc/goldarch
+
+case "$modo" in
+  laptop|portatil)
+    systemctl enable $NOW tlp.service
+    # Recomendado por TLP para evitar conflictos con rfkill
+    systemctl mask systemd-rfkill.service systemd-rfkill.socket
+    echo laptop > /etc/goldarch/perfil
+    echo "Perfil: portátil (TLP activado)"
+    ;;
+  desktop|sobremesa)
+    systemctl disable $NOW tlp.service || true
+    systemctl unmask systemd-rfkill.service systemd-rfkill.socket || true
+    echo desktop > /etc/goldarch/perfil
+    echo "Perfil: sobremesa (TLP desactivado)"
+    ;;
+  *)
+    echo "Perfil desconocido: $modo" >&2
+    exit 1
+    ;;
+esac

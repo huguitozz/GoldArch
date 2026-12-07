@@ -1,0 +1,8 @@
+{
+    "KPlugin": {
+        "Id": "GoldArch",
+        "Name": "Gold Arch",
+        "Authors": [ { "Name": "Gold Arch" } ],
+        "License": "Custom"
+    }
+}

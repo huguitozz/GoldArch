@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Gold Arch
+Description=Logotipo dorado sobre negro
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/goldarch
+ScriptFile=/usr/share/plymouth/themes/goldarch/goldarch.script

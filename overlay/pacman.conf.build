@@ -1,0 +1,22 @@
+# pacman.conf usado SOLO para construir la ISO (mkarchiso).
+# @REPO_DIR@ lo sustituye build.sh por la ruta absoluta del repo local.
+
+[options]
+HoldPkg           = pacman glibc
+Architecture      = auto
+ParallelDownloads = 1
+SigLevel          = Required DatabaseOptional
+LocalFileSigLevel = Optional
+
+[core]
+Include = /etc/pacman.d/mirrorlist
+
+[extra]
+Include = /etc/pacman.d/mirrorlist
+
+[multilib]
+Include = /etc/pacman.d/mirrorlist
+
+[goldarch-local]
+SigLevel = Optional TrustAll
+Server = file://@REPO_DIR@

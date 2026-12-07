@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Instalador de Gold Arch
+Exec=/usr/local/bin/goldarch-instalar --auto
+Icon=goldarch
+Terminal=false
+X-KDE-autostart-after=panel

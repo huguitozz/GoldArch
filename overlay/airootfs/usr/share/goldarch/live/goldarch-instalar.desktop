@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Instalar Gold Arch
+Comment=Instala Gold Arch en este equipo
+Exec=/usr/local/bin/goldarch-instalar
+Icon=goldarch
+Terminal=false

@@ -1,0 +1,12 @@
+[Unit]
+Description=Prepara la sesión live de Gold Arch (locales y usuario live)
+ConditionKernelCommandLine=archisobasedir
+After=local-fs.target
+Before=display-manager.service sddm.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/goldarch-live-setup
+
+[Install]
+WantedBy=multi-user.target

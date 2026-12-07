@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# Solo en la sesión live: genera locales y crea el usuario "live".
+set -eu
+
+locale-gen || true
+
+if ! id live &>/dev/null; then
+  useradd -m -u 1000 -k /etc/skel -s /bin/bash \
+          -G wheel,audio,video,storage,optical,network live
+  passwd -d live
+fi
+
+H=/home/live
+install -d -o live -g live "$H/Desktop" "$H/.config"
+install -m 0755 -o live -g live /usr/share/goldarch/live/goldarch-instalar.desktop "$H/Desktop/"
+install -m 0644 -o live -g live /usr/share/goldarch/live/kxkbrc "$H/.config/kxkbrc"
+printf '[Daemon]\nAutolock=false\nLockOnResume=false\n' > "$H/.config/kscreenlockerrc"
+chown live:live "$H/.config/kscreenlockerrc"

@@ -1,0 +1,71 @@
+name: SilentSDDM
+on:
+  schedule:
+    - cron: '37 6 * * 2'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar la última versión estable
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          latest=$(gh api repos/uiriansan/SilentSDDM/releases/latest --jq .tag_name)
+          current=$(sed -n 's/^pkgver=/v/p' local-aur/goldarch-silent-theme/PKGBUILD)
+          printf 'SilentSDDM upstream: %s\nGoldArch: %s\n' "$latest" "$current" >> "$GITHUB_STEP_SUMMARY"
+          if [[ $latest != "$current" ]]; then
+            echo "::notice::SilentSDDM $latest está disponible para revisar."
+          fi
+  publish:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency: goldarch-pacman-publish
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construir el paquete en Arch
+        run: |
+          mkdir -p dist
+          docker run --rm -v "$PWD:/project:ro" -v "$PWD/dist:/dist" archlinux:latest bash -ceu '
+            pacman -Syu --noconfirm base-devel
+            useradd -m builder
+            cp -R /project/local-aur/goldarch-silent-theme /home/builder/package
+            chown -R builder:builder /home/builder/package
+            cd /home/builder/package
+            runuser -u builder -- makepkg --nodeps --noconfirm
+            cp goldarch-silent-theme-*.pkg.tar.zst /dist/
+            chmod a+r /dist/*
+          '
+      - name: Firmar y publicar
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SIGNING_KEY: ${{ secrets.GOLDARCH_PACMAN_SIGNING_KEY }}
+        run: |
+          set -euo pipefail
+          : "${SIGNING_KEY:?Configura el secreto GOLDARCH_PACMAN_SIGNING_KEY}"
+          export GNUPGHOME
+          GNUPGHOME=$(mktemp -d)
+          trap 'rm -rf "$GNUPGHOME"' EXIT
+          printf '%s\n' "$SIGNING_KEY" | gpg --batch --import
+          fingerprint=$(gpg --batch --with-colons --list-secret-keys | awk -F: '$1=="fpr" && !seen++ {print $10}')
+          [[ -n $fingerprint ]]
+          gpg --batch --armor --export "$fingerprint" > dist/goldarch.asc
+          package=$(basename "$(find dist -maxdepth 1 -name '*.pkg.tar.zst' -print -quit)")
+          gpg --batch --local-user "$fingerprint" --detach-sign "dist/$package"
+          docker run --rm -v "$PWD/dist:/dist" archlinux:latest bash -ceu '
+            cd /dist
+            repo-add goldarch.db.tar.gz ./*.pkg.tar.zst
+            cp --remove-destination goldarch.db.tar.gz goldarch.db
+          '
+          gpg --batch --local-user "$fingerprint" --detach-sign dist/goldarch.db
+          if ! gh release view pacman --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create pacman --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Repositorio Pacman de GoldArch" --notes "Paquetes firmados de GoldArch." --latest=false
+          fi
+          gh release upload pacman --repo "$GITHUB_REPOSITORY" --clobber "dist/$package" "dist/$package.sig" dist/goldarch.asc
+          gh release upload pacman --repo "$GITHUB_REPOSITORY" --clobber dist/goldarch.db dist/goldarch.db.sig

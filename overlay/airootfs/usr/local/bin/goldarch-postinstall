@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# Lo ejecuta Calamares DENTRO del sistema recién instalado (chroot),
+# antes de generar el initramfs y de instalar el bootloader.
+set -Eeuo pipefail
+log() { echo "[goldarch-postinstall] $*"; }
+trap 'log "Falló un paso obligatorio (línea $LINENO)." >&2' ERR
+
+# --- 1. Quitar todo lo que es solo de la sesión live ---
+log "Limpiando restos del entorno live"
+rm -rf /usr/share/goldarch/live
+rm -f  /usr/local/bin/goldarch-instalar /usr/local/bin/goldarch-live-setup
+rm -f  /etc/sudoers.d/goldarch-live
+rm -f  /etc/sddm.conf.d/autologin.conf
+rm -f  /etc/xdg/autostart/goldarch-installer.desktop
+rm -f  /etc/systemd/system/goldarch-live-setup.service
+rm -f  /etc/systemd/system/multi-user.target.wants/goldarch-live-setup.service
+rm -f  /etc/mkinitcpio.conf.d/archiso.conf
+
+# --- 2. Restaurar el kernel y el preset normal de mkinitcpio ---
+# Archiso deja /boot vacío en la imagen copiada por unpackfs.
+log "Restaurando el kernel Zen en /boot"
+kernel_images=()
+for pkgbase in /usr/lib/modules/*/pkgbase; do
+  [[ -f $pkgbase ]] || continue
+  [[ $(< "$pkgbase") == linux-zen ]] || continue
+  kernel_image="${pkgbase%/*}/vmlinuz"
+  [[ -s $kernel_image ]] || continue
+  kernel_images+=("$kernel_image")
+done
+if (( ${#kernel_images[@]} != 1 )); then
+  log "Se esperaba un kernel linux-zen en /usr/lib/modules y se encontraron ${#kernel_images[@]}." >&2
+  exit 1
+fi
+install -Dm0644 "${kernel_images[0]}" /boot/vmlinuz-linux-zen
+
+# El módulo initcpio de Calamares genera las imágenes después de este paso.
+log "Restaurando preset de mkinitcpio"
+cat > /etc/mkinitcpio.d/linux-zen.preset <<'EOF'
+# mkinitcpio preset file for the 'linux-zen' package
+ALL_kver="/boot/vmlinuz-linux-zen"
+
+PRESETS=('default' 'fallback')
+
+default_image="/boot/initramfs-linux-zen.img"
+
+fallback_image="/boot/initramfs-linux-zen-fallback.img"
+fallback_options="-S autodetect"
+EOF
+
+# --- 3. Claves de pacman y root bloqueado ---
+log "Inicializando claves de pacman"
+pacman-key --init
+pacman-key --populate archlinux
+
+# releng deja root sin contraseña: lo bloqueamos (se usa sudo con tu usuario)
+passwd -l root
+
+# --- 4. Quitar el instalador y los hooks live del sistema final ---
+log "Eliminando Calamares y paquetes solo-live"
+if pacman -Rns --noconfirm calamares ckbcomp mkinitcpio-archiso; then
+  rm -rf /etc/calamares /usr/share/calamares
+else
+  log "AVISO: no se pudieron desinstalar todos los paquetes de la sesión live." >&2
+fi
+
+# --- 5. GRUB: nombre, parámetros y detección de otros sistemas (Windows) ---
+log "Configurando GRUB"
+if [[ -f /etc/default/grub ]]; then
+  sed -i -e 's|^GRUB_DISTRIBUTOR=.*|GRUB_DISTRIBUTOR="Gold Arch"|' \
+         -e 's|^GRUB_CMDLINE_LINUX_DEFAULT=.*|GRUB_CMDLINE_LINUX_DEFAULT="quiet splash loglevel=3 zswap.enabled=0 nowatchdog"|' \
+         /etc/default/grub
+  sed -i '/^#\?GRUB_DISABLE_OS_PROBER/d' /etc/default/grub
+  echo 'GRUB_DISABLE_OS_PROBER=false' >> /etc/default/grub
+  # Menú de GRUB en tonos dorados (amarillo es lo más cercano en los 16 colores de GRUB)
+  sed -i '/^GRUB_COLOR_\(NORMAL\|HIGHLIGHT\)/d' /etc/default/grub
+  # Fondo de GRUB con el logo
+  if [[ -f /usr/share/goldarch/grub.png ]]; then
+    sed -i '/^#\?GRUB_BACKGROUND/d' /etc/default/grub
+    echo 'GRUB_BACKGROUND="/usr/share/goldarch/grub.png"' >> /etc/default/grub
+  fi
+  printf 'GRUB_COLOR_NORMAL="light-gray/black"\nGRUB_COLOR_HIGHLIGHT="yellow/black"\n' >> /etc/default/grub
+fi
+
+# --- 6. Perfil portátil/sobremesa (TLP) según el hardware detectado ---
+# Se puede cambiar luego con:  goldarch-perfil laptop|desktop
+log "Detectando tipo de equipo"
+if ! /usr/local/bin/goldarch-perfil auto --offline; then
+  log "AVISO: no se pudo aplicar el perfil automático." >&2
+fi
+
+log "Hecho"
+rm -f /usr/local/bin/goldarch-postinstall
+exit 0

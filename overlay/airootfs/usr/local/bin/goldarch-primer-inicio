@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Primer inicio de sesión: en el sistema instalado pregunta si es portátil o sobremesa (TLP).
+# El tema, iconos, cursor, dock y fondo ya vienen aplicados por defecto desde la construcción de la ISO.
+# Registro: ~/.cache/goldarch-primer-inicio.log
+mkdir -p "$HOME/.cache"
+exec >>"$HOME/.cache/goldarch-primer-inicio.log" 2>&1
+set -x
+
+FLAG="$HOME/.config/goldarch/primer-inicio-hecho"
+[[ -e $FLAG ]] && exit 0
+mkdir -p "$(dirname "$FLAG")"
+
+# En la sesión live no hace falta preguntar por el perfil de energía
+if [[ $USER == live ]]; then
+  touch "$FLAG"
+  exit 0
+fi
+
+# Esperar a que Plasma esté listo para mostrar el diálogo
+for _ in $(seq 1 60); do
+  qdbus6 org.kde.plasmashell >/dev/null 2>&1 && break
+  sleep 1
+done
+
+detectado=$(/usr/local/bin/goldarch-perfil --detect)
+on_p=off; on_s=off
+[[ $detectado == laptop ]] && on_p=on || on_s=on
+eleccion=$(kdialog --title "Gold Arch" \
+  --radiolist "¿Qué tipo de equipo es este?\n\nEn un portátil se activa TLP para cuidar la batería." \
+  portatil "Portátil" "$on_p" \
+  sobremesa "PC de sobremesa" "$on_s") || exit 0
+case "$eleccion" in
+  portatil)  /usr/local/bin/goldarch-perfil laptop  || exit 1 ;;
+  sobremesa) /usr/local/bin/goldarch-perfil desktop || exit 1 ;;
+  *) exit 0 ;;
+esac
+
+touch "$FLAG"

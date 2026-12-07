@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Lanza el instalador Calamares con privilegios y en modo oscuro.
+#   goldarch-instalar          -> lo lanza siempre (acceso directo)
+#   goldarch-instalar --auto   -> solo si estamos en la sesión live (autoarranque)
+if [[ ${1:-} == --auto && $USER != live ]]; then
+  exit 0
+fi
+# Como root no hay ~/.config de Plasma: forzamos el tema de KDE y la config del sistema
+# (/etc/xdg/kdeglobals trae Breeze oscuro + acento dorado).
+exec sudo -E env QT_QPA_PLATFORMTHEME=kde XDG_CONFIG_DIRS=/etc/xdg calamares
