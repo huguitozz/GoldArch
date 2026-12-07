@@ -68,6 +68,7 @@ zram-generator
 earlyoom
 reflector
 tlp
+tlp-pd
 
 # --- Audio ---
 pipewire

@@ -39,12 +39,21 @@ mkdir -p /etc/goldarch
 case "$modo" in
   laptop|portatil)
     systemctl enable $NOW tlp.service
+    if [[ -f /usr/lib/systemd/system/tlp-pd.service ]]; then
+      systemctl unmask tlp-pd.service
+      systemctl enable $NOW tlp-pd.service
+    fi
     # Recomendado por TLP para evitar conflictos con rfkill
     systemctl mask systemd-rfkill.service systemd-rfkill.socket
     echo laptop > /etc/goldarch/perfil
     echo "Perfil: portátil (TLP activado)"
     ;;
   desktop|sobremesa)
+    if [[ -f /usr/lib/systemd/system/tlp-pd.service ]]; then
+      systemctl disable $NOW tlp-pd.service
+      # Impide que el selector de KDE lo vuelva a iniciar mediante D-Bus.
+      systemctl mask tlp-pd.service
+    fi
     systemctl disable $NOW tlp.service || true
     systemctl unmask systemd-rfkill.service systemd-rfkill.socket || true
     echo desktop > /etc/goldarch/perfil

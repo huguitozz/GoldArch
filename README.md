@@ -16,7 +16,7 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 | Dock | Panel nativo de Plasma, flotante y centrado, con aplicaciones ancladas y abiertas. Se aparta cuando una ventana lo cubre |
 | Instalador | Calamares gráfico, instalación sin conexión, BIOS y UEFI. GRUB usa `os-prober` para detectar otros sistemas como Windows |
 | Rendimiento | ZRAM (zstd, la mitad de la RAM, máx. 8 GB), `sysctl` para zram y juegos, planificador de E/S por tipo de disco, `earlyoom`, `fstrim.timer`, `reflector.timer`, `nowatchdog` y `zswap` desactivado |
-| Portátil / PC | Al instalar se detecta el tipo de equipo y se activa **TLP** en portátiles. En el primer inicio de sesión se pregunta de nuevo para confirmarlo. Se cambia cuando quieras con `goldarch-perfil laptop` o `goldarch-perfil desktop` |
+| Portátil / PC | Al instalar se detecta el tipo de equipo y se activan **TLP** y **`tlp-pd`** en portátiles. Puedes cambiar entre ahorro, equilibrado y rendimiento desde el icono de batería de KDE. En el primer inicio de sesión se pregunta de nuevo para confirmarlo. Se cambia cuando quieras con `goldarch-perfil laptop` o `goldarch-perfil desktop` |
 | Gaming | Steam, Lutris, Heroic Games Launcher, Wine, GameMode, MangoHud, Gamescope, Vulkan 32 y 64 bits, `vm.max_map_count` alto |
 | NVIDIA | En el primer inicio detecta tarjetas compatibles y ofrece instalar `nvidia-open-dkms` para Zen. También se puede iniciar con `sudo goldarch-nvidia` |
 | Apps | LibreOffice (interfaz en español), Brave, Discord, Dolphin, Kitty, Konsole, Kate, Okular, Gwenview, Spectacle, **Pamac** (gestor gráfico: pacman y AUR; sin Snap), mpv |
