@@ -20,7 +20,7 @@ dock.hiding = "dodgewindows";
 var tareas = dock.addWidget("org.kde.plasma.icontasks");
 tareas.currentConfigGroup = ["General"];
 tareas.writeConfig("launchers", [
-    "applications:org.kde.dolphin.desktop",
+    "applications:org.gnome.Nautilus.desktop",
     "applications:brave-browser.desktop",
     "applications:kitty.desktop",
     "applications:steam.desktop",

@@ -121,7 +121,7 @@ kdialog
 polkit-kde-agent
 
 # --- Apps de uso diario ---
-dolphin
+nautilus
 konsole
 kitty
 kate
