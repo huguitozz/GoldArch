@@ -2,7 +2,7 @@
 
 Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gaming, con Brisa oscuro y un dock de aplicaciones.
 
-> **Estado: en desarrollo.** Una versión anterior ya se ha instalado en una máquina virtual. El instalador oscuro se ha comprobado con Calamares en una prueba sin escritura en disco. Queda por probar el conjunto de cambios desde la ISO actual.
+> **Estado: en desarrollo.** La ISO ya se ha probado y funciona correctamente. También se ha comprobado que la actualización del sistema con `sudo pacman -Syu` funciona. La instalación junto a Windows y el arranque de ambos sistemas siguen pendientes de prueba.
 
 <p align="center"><img src="docs/logo.png" width="420" alt="Gold Arch"></p>
 
@@ -124,7 +124,7 @@ En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos g
 
 ## Pendiente / ideas
 
-- Repetir las pruebas de la ISO actual en BIOS y UEFI, y validar el arranque dual.
+- Probar la instalación junto a Windows en una VM UEFI y comprobar que ambos sistemas arrancan desde GRUB.
 
 ## Paquetes AUR locales (`local-aur/`)
 
