@@ -32,6 +32,8 @@ La ISO incluye los paquetes necesarios para la sesión live y la instalación. *
 
 ## Arranque dual
 
+La ISO incluye `ntfs-3g` y `ntfsprogs`, que aportan el controlador y las herramientas de NTFS, entre ellas `ntfsresize`.
+
 Arranca la ISO en el mismo modo que Windows, normalmente UEFI. En **Particiones**, Calamares muestra **Instalar junto a** cuando detecta una partición compatible con la instalación en paralelo. Comprueba en el resumen qué particiones va a cambiar antes de confirmar.
 
 Si la opción no aparece, puedes liberar espacio desde Administración de discos de Windows y dejarlo sin asignar. Haz una copia de seguridad antes de redimensionar. Si usas BitLocker, guarda la clave de recuperación y reduce la partición desde Windows. Apaga Windows por completo y desactiva el inicio rápido antes de acceder a sus particiones desde Linux.
@@ -116,6 +118,7 @@ En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos g
 
 - **Windows+E** abre Nautilus (Archivos).
 - **Windows+Enter** abre Kitty.
+- En Kitty, **Ctrl+C** copia al portapapeles del sistema, **Ctrl+V** pega y **Ctrl+Shift+C** envía la interrupción de terminal.
 
 ## Personalizar
 

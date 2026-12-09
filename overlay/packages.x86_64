@@ -38,6 +38,7 @@ e2fsprogs
 exfatprogs
 f2fs-tools
 ntfs-3g
+ntfsprogs
 xfsprogs
 parted
 gptfdisk
