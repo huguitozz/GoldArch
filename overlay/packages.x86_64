@@ -80,6 +80,7 @@ wireplumber
 # --- Gráficos (Mesa libre; NVIDIA se instala con goldarch-nvidia) ---
 mesa
 vulkan-icd-loader
+vulkan-tools
 vulkan-radeon
 vulkan-intel
 lib32-mesa
