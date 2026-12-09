@@ -7,6 +7,9 @@ Before=display-manager.service sddm.service
 [Service]
 Type=oneshot
 ExecStart=/usr/local/bin/goldarch-live-setup
+ExecStartPost=/usr/bin/pacman-key --init
+ExecStartPost=/usr/bin/pacman-key --populate archlinux
+TimeoutStartSec=120s
 
 [Install]
 WantedBy=multi-user.target
