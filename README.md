@@ -112,6 +112,11 @@ El particionado automático con LUKS queda deshabilitado hasta validar el arranq
 
 En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos gráficos NVIDIA por PCI. Si reconoce un chip compatible, ofrece instalar el controlador abierto y pide autorización de administrador. Se necesita conexión porque el proceso actualiza el sistema e instala el driver con las cabeceras de Zen. Si la tarjeta es antigua o no se reconoce con seguridad, muestra el modelo y deja la elección del controlador al usuario.
 
+## Atajos de teclado
+
+- **Windows+E** abre Nautilus (Archivos).
+- **Windows+Enter** abre Kitty.
+
 ## Personalizar
 
 - **Nombre y branding:** `build.sh` (`iso_name`), `overlay/airootfs/etc/os-release`, `usr/share/calamares/branding/goldarch/`.
