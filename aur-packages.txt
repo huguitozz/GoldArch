@@ -16,6 +16,7 @@ pamac-aur
 # Navegador y launcher precompilados del AUR.
 brave-bin
 heroic-games-launcher-bin
+minecraft-launcher
 
 # Fuentes requeridas por el tema de SDDM del AUR.
 redhat-fonts
