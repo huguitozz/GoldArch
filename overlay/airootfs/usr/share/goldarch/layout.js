@@ -15,6 +15,7 @@ dock.height = 52;
 dock.alignment = "center";
 dock.lengthMode = "fit";
 dock.floating = true;
+dock.opacity = "translucent";
 dock.hiding = "dodgewindows";
 
 var tareas = dock.addWidget("org.kde.plasma.icontasks");
