@@ -1,0 +1,13 @@
+[General]
+count=1
+rules=goldarch-system-opacity
+
+[goldarch-system-opacity]
+Description=GoldArch: translucidez de Ajustes y Nautilus
+wmclass=^(org\\\\.gnome\\\\.nautilus|org\\\\.kde\\\\.systemsettings|systemsettings)$
+wmclassmatch=3
+wmclasscomplete=false
+opacityactive=97
+opacityactiverule=2
+opacityinactive=94
+opacityinactiverule=2
