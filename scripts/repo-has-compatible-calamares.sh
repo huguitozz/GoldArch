@@ -3,8 +3,15 @@
 set -euo pipefail
 
 repo=$1
+# El índice también puede incluir calamares-debug, generado por makepkg.
 package=$(bsdtar -xOf "$repo/goldarch-local.db.tar.zst" --include 'calamares-*/desc' |
-  awk '$0 == "%FILENAME%" { getline; print }')
+  awk '
+    $0 == "%FILENAME%" { getline filename }
+    $0 == "%NAME%" {
+      getline
+      if ($0 == "calamares") print filename
+    }
+  ')
 if [[ -z $package || ! -f $repo/$package ]]; then
   echo "Calamares: no se encuentra el paquete que figura en el índice local." >&2
   exit 1
