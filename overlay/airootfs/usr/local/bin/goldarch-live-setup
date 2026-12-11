@@ -2,6 +2,15 @@
 # Solo en la sesión live: genera locales y crea el usuario "live".
 set -eu
 
+# Archiso desmonta el medio original cuando copia el sistema live a RAM.
+for image in /run/archiso/copytoram/airootfs.sfs /run/archiso/bootmnt/arch/x86_64/airootfs.sfs; do
+  if [[ -f $image && -r $image && -s $image ]]; then
+    install -d -m 0755 /run/goldarch
+    ln -sfn -- "$image" /run/goldarch/airootfs.sfs
+    break
+  fi
+done
+
 locale-gen || true
 
 if ! id live &>/dev/null; then

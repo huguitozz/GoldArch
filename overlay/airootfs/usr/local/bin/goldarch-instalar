@@ -5,6 +5,14 @@
 if [[ ${1:-} == --auto && $USER != live ]]; then
   exit 0
 fi
+image=/run/goldarch/airootfs.sfs
+if [[ ! -f $image || ! -r $image || ! -s $image ]]; then
+  message="No está disponible la imagen del sistema live. Reinicia desde el medio de GoldArch y vuelve a abrir el instalador."
+  printf '%s\n' "$message" >&2
+  kdialog --title "Instalar Gold Arch" --error "$message"
+  exit 1
+fi
+
 # Como root no hay ~/.config de Plasma: forzamos el tema de KDE y la config del sistema
 # (/etc/xdg/kdeglobals trae Breeze oscuro + acento dorado).
 exec sudo -E env QT_QPA_PLATFORMTHEME=kde XDG_CONFIG_DIRS=/etc/xdg calamares
