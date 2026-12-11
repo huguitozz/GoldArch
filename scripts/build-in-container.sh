@@ -73,7 +73,7 @@ echo "==> Directorio: $ROOT"
       [[ -z $pkg || $pkg == \#* || $pkg == \?* ]] && continue
       grep -qxF -- "$pkg" <<< "$entradas" || return 1
     done < aur-packages.txt
-    return 0
+    bash scripts/repo-has-desktop-chooser.sh repo
   }
 
   if repo_completo; then

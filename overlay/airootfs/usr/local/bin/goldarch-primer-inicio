@@ -16,11 +16,13 @@ if [[ $(< /proc/cmdline) == *archisobasedir=* ]]; then
 fi
 mkdir -p "$(dirname "$FLAG")"
 
-# Esperar a que Plasma esté listo para mostrar los diálogos.
-for _ in $(seq 1 60); do
-  qdbus6 org.kde.plasmashell >/dev/null 2>&1 && break
-  sleep 1
-done
+# Plasma publica su servicio al terminar de iniciar.
+if [[ :${XDG_CURRENT_DESKTOP:-}: == *:KDE:* ]]; then
+  for _ in $(seq 1 60); do
+    qdbus6 org.kde.plasmashell >/dev/null 2>&1 && break
+    sleep 1
+  done
+fi
 
 if [[ ! -e $NVIDIA_FLAG ]] && /usr/local/bin/goldarch-nvidia --offer; then
   touch "$NVIDIA_FLAG"

@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Ejecutado por Calamares dentro del sistema instalado.
+set -euo pipefail
+
+case ${1:-} in
+  plasma) remove=hyprland; session=plasma ;;
+  hyprland) remove=plasma; session=hyprland ;;
+  both) remove=; session=plasma ;;
+  *) echo "GoldArch: selección de escritorio inválida." >&2; exit 1 ;;
+esac
+
+if [[ -n $remove ]]; then
+  mapfile -t packages < "/usr/share/goldarch/packages-$remove"
+  installed=()
+  for package in "${packages[@]}"; do
+    if pacman -Qq -- "$package" >/dev/null 2>&1; then
+      installed+=("$package")
+    fi
+  done
+  if (( ${#installed[@]} )); then
+    # Respeta dependencias de las apps compartidas y de SilentSDDM.
+    pacman -Rs --noconfirm -- "${installed[@]}"
+  fi
+fi
+
+if [[ ! -r /usr/share/wayland-sessions/$session.desktop ]]; then
+  echo "GoldArch: no se encuentra la sesión $session de SDDM." >&2
+  exit 1
+fi
+
+if [[ $session == hyprland && -f /etc/sddm.conf ]]; then
+  # El módulo displaymanager usa Plasma como sesión inicial. Conserva User
+  # y cambia Session únicamente dentro de su sección Autologin.
+  sed -i '/^\[Autologin\]$/,/^\[/ s/^Session=.*/Session=hyprland.desktop/' /etc/sddm.conf
+fi

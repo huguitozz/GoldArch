@@ -1,0 +1,35 @@
+* {
+    font-family: Inter, sans-serif;
+    font-size: 12px;
+}
+window#waybar {
+    color: #eee8e0;
+    background: rgba(24, 21, 28, 0.94);
+    border: 1px solid rgba(233, 184, 74, 0.24);
+    border-radius: 12px;
+}
+#custom-launcher, #clock, #network, #bluetooth, #pulseaudio, #battery, #tray, #custom-lock {
+    padding: 0 9px;
+}
+#custom-launcher, #clock {
+    color: #f0c46b;
+    font-weight: bold;
+}
+#workspaces button {
+    color: #d3cad6;
+    padding: 0 8px;
+    margin: 4px 2px;
+    border-radius: 7px;
+    box-shadow: none;
+    text-shadow: none;
+}
+#workspaces button.active {
+    background: #e9b84a;
+    color: #1b1416;
+}
+#workspaces button.urgent, #battery.critical {
+    color: #ff9a87;
+}
+#battery.warning, #network.disconnected {
+    color: #f0c46b;
+}

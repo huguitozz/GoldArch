@@ -89,9 +89,28 @@ lib32-vulkan-icd-loader
 lib32-vulkan-radeon
 lib32-vulkan-intel
 
-# --- Escritorio KDE Plasma ---
+# --- Componentes comunes del escritorio ---
 xorg-server
 xorg-xwayland
+xdg-desktop-portal-gtk
+xdg-user-dirs
+breeze
+breeze-gtk
+sddm
+print-manager
+cups
+qt6-tools
+qt6-declarative
+qt6-svg
+qt6-virtualkeyboard
+qt6-multimedia-ffmpeg
+qt6-imageformats
+qt6-wayland
+kdialog
+polkit-kde-agent
+libnotify
+
+# --- Escritorio Plasma ---
 plasma-desktop
 plasma-nm
 plasma-pa
@@ -104,23 +123,27 @@ kdeplasma-addons
 plasma-systemmonitor
 systemsettings
 xdg-desktop-portal-kde
-xdg-desktop-portal-gtk
-xdg-user-dirs
 kde-gtk-config
-breeze-gtk
 kwallet-pam
-sddm
 sddm-kcm
-print-manager
-cups
-qt6-tools
-qt6-declarative
-qt6-svg
-qt6-virtualkeyboard
-qt6-multimedia-ffmpeg
-qt6-imageformats
-kdialog
-polkit-kde-agent
+
+# --- Escritorio Hyprland ---
+hyprland
+hyprpaper
+hyprlock
+hypridle
+waybar
+wofi
+mako
+grim
+slurp
+wl-clipboard
+brightnessctl
+playerctl
+network-manager-applet
+blueman
+pavucontrol
+xdg-desktop-portal-hyprland
 
 # --- Apps de uso diario ---
 nautilus

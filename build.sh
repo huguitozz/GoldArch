@@ -19,6 +19,9 @@ command -v mkarchiso >/dev/null || die "falta archiso:  sudo pacman -S archiso"
 [[ -f $REPO_DIR/goldarch-local.db.tar.zst ]] \
   || die "falta el repo local de paquetes AUR. Ejecuta antes, como usuario normal:  ./scripts/build-local-repo.sh"
 
+bash "$ROOT/scripts/repo-has-desktop-chooser.sh" "$REPO_DIR" \
+  || die "Calamares no incluye el selector de escritorio. Reconstruye el repositorio local con ./scripts/build-local-repo.sh."
+
 echo "==> Preparando el perfil en $PROFILE (partiendo de releng)"
 rm -rf "$PROFILE" "$WORK/mkarchiso"
 mkdir -p "$WORK" "$OUT"
@@ -101,6 +104,16 @@ fi
 
 # --- overlay propio ----------------------------------------------------------
 cp -a "$OVERLAY/airootfs/." "$AIR/"
+
+# Calamares conserva las apps comunes y retira solo los paquetes del escritorio no elegido.
+for desktop in Plasma Hyprland; do
+  manifest="$AIR/usr/share/goldarch/packages-${desktop,,}"
+  awk -v header="# --- Escritorio $desktop ---" '
+    /^# --- / { selected = ($0 == header); next }
+    selected && NF && $1 !~ /^#/ { print $1 }
+  ' "$PROFILE/packages.x86_64" > "$manifest"
+  [[ -s $manifest ]] || { echo "ERROR: falta el listado de paquetes de $desktop." >&2; exit 1; }
+done
 
 # fondo del menú de arranque de la ISO (syslinux, BIOS)
 [[ -f $PROFILE/syslinux/splash.png ]] && cp "$OVERLAY/boot/splash.png" "$PROFILE/syslinux/splash.png"

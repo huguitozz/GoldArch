@@ -11,9 +11,10 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 | Área | Detalle |
 |---|---|
 | Base | Arch Linux, kernel `linux-zen`, repos `core`/`extra`/`multilib` |
-| Escritorio | KDE Plasma 6 (Wayland), SDDM |
+| Escritorio | KDE Plasma 6, Hyprland o ambos. Sesiones Wayland con SilentSDDM |
 | Estética | Tema Brisa oscuro de KDE Plasma, con iconos y controles de ventana de Brisa. El panel superior reúne el menú, la bandeja del sistema y el reloj |
-| Dock | Panel nativo de Plasma, flotante y centrado, con aplicaciones ancladas y abiertas. Se aparta cuando una ventana lo cubre |
+| Plasma | Panel superior, dock flotante con aplicaciones ancladas y abiertas, Lámpara mágica y ventanas gelatinosas |
+| Hyprland | Ventanas en mosaico, fondo Ventura, bordes dorados, Waybar y lanzador Wofi |
 | Instalador | Calamares gráfico, instalación sin conexión, BIOS y UEFI. GRUB usa `os-prober` para detectar otros sistemas como Windows |
 | Rendimiento | ZRAM (zstd, la mitad de la RAM, máx. 8 GB), `sysctl` para zram y juegos, planificador de E/S por tipo de disco, `earlyoom`, `fstrim.timer`, `reflector.timer`, `nowatchdog` y `zswap` desactivado |
 | Portátil / PC | Al instalar se detecta el tipo de equipo y se activan **TLP** y **`tlp-pd`** en portátiles. Puedes cambiar entre ahorro, equilibrado y rendimiento desde el icono de batería de KDE. En el primer inicio de sesión se pregunta de nuevo para confirmarlo. Se cambia cuando quieras con `goldarch-perfil laptop` o `goldarch-perfil desktop` |
@@ -22,6 +23,10 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 | Apps | LibreOffice (interfaz en español), Brave, Discord, Nautilus (explorador predeterminado), Kitty, Konsole, Kate, Okular, Gwenview, Spectacle, **Pamac** (gestor gráfico: pacman y AUR; sin Snap), mpv |
 
 ## Instalación y actualizaciones
+
+Calamares arranca en Plasma desde la ISO. En el paso **Escritorio** puedes elegir **KDE Plasma**, **Hyprland** o **KDE Plasma + Hyprland**. Las tres opciones funcionan sin conexión y traen las mismas aplicaciones de uso diario y juegos. Si instalas ambos, elige la sesión en SilentSDDM al iniciar sesión.
+
+En Hyprland, **Win + Espacio** abre el lanzador, **Win + Intro** abre Kitty y **Win + E** abre Nautilus. **Win + /** muestra el resto de atajos. Los indicadores de Waybar abren los controles de red, Bluetooth y sonido al pulsarlos.
 
 La ISO incluye los paquetes necesarios para la sesión live y la instalación. **SilentSDDM y el fondo Ventura funcionan sin conexión** una vez creada la ISO. Calamares copia el sistema incluido en la imagen. Durante la instalación muestra una captura de GoldArch sobre un fondo oscuro, con el texto de progreso sobre un degradado.
 
@@ -104,7 +109,7 @@ overlay/
 
 ## Cómo funciona por dentro
 
-- La ISO usa la **squashfs de archiso como sistema a instalar** (Calamares la despliega con `unpackfs`). Por eso todo lo que ves en la sesión live es lo que se instala.
+- La ISO usa la **squashfs de archiso como sistema a instalar** (Calamares la despliega con `unpackfs`). La imagen contiene los dos escritorios. Después de copiarla, Calamares retira los paquetes exclusivos del escritorio descartado y conserva las aplicaciones compartidas.
 - El usuario `live` se crea en la sesión live. El instalador copia la imagen base de la ISO y ejecuta `goldarch-postinstall` en el sistema instalado. El script elimina el autologin y el sudo sin contraseña de la sesión live, restaura el preset de mkinitcpio y bloquea la contraseña de root. Si falla un paso obligatorio, Calamares recibe el error. La desinstalación de Calamares se intenta durante la limpieza.
 
 El particionado automático con LUKS queda deshabilitado hasta validar el arranque de la raíz cifrada. En UEFI, la instalación de GRUB usa su propia entrada y conserva el cargador de respaldo de la ESP.
@@ -127,7 +132,8 @@ En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos g
 - **ZRAM:** `overlay/airootfs/etc/systemd/zram-generator.conf`.
 - **Inicio de sesión:** SDDM usa [SilentSDDM](https://github.com/uiriansan/SilentSDDM) del AUR, con Ventura oscuro tanto en la portada del tema como al introducir la contraseña. La sesión live conserva el acceso automático, así que el tema se ve al cerrar sesión.
 - **Fondos:** Ventura oscuro es el fondo inicial de la sesión live y de las nuevas cuentas. Gold Arch, con el logo reducido, está disponible en el selector de fondos de Plasma.
-- **Dock y barra:** `overlay/airootfs/usr/share/goldarch/layout.js`.
+- **Dock y barra de Plasma:** `overlay/airootfs/usr/share/goldarch/layout.js`.
+- **Hyprland:** `overlay/airootfs/etc/skel/.config/hypr/`. La barra, el lanzador y las notificaciones se configuran en los directorios hermanos `waybar/`, `wofi/` y `mako/`.
 - **Pasos del instalador:** `overlay/airootfs/etc/calamares/settings.conf`.
 
 ## Pendiente / ideas
@@ -137,7 +143,7 @@ En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos g
 ## Paquetes AUR locales (`local-aur/`)
 
 Si algún PKGBUILD del AUR no empaqueta bien en contenedor, puedes poner una copia corregida en
-`local-aur/<nombre>/PKGBUILD`: `build-local-repo.sh` la usa en lugar del AUR. Ahora mismo no hay ninguna.
+`local-aur/<nombre>/PKGBUILD`: `build-local-repo.sh` la usa en lugar del AUR. La receta local de Calamares habilita el módulo `packagechooser`. El script de contenedor reconstruye el repositorio local si su Calamares se compiló sin ese módulo.
 
 - Pamac en la ISO es **12.x** (`libpamac-aur` + `pamac-aur`). No uses `libpamac-flatpak` (11.7) con `pamac-cli` 12: Meson falla con *need pamac >=12.0 found 11.7.4*. Flatpak se incluye por separado. Para usar Flathub, configura el remoto en Flatpak.
 
