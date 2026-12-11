@@ -2,8 +2,9 @@
 
 import json
 import os
+import shutil
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import TemporaryDirectory
 
 PROFILE = Path("/etc/goldarch/perfil")
 CONFIG_DIR = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
@@ -28,10 +29,14 @@ def main():
                 if widget.get("enabled") == enabled:
                     return
                 widget["enabled"] = enabled
-                with NamedTemporaryFile(mode="w", dir=SETTINGS.parent, delete=False) as config:
-                    json.dump(settings, config, ensure_ascii=False, indent=2)
-                    config.write("\n")
-                os.replace(config.name, SETTINGS)
+                with TemporaryDirectory(dir=SETTINGS.parent) as temp_dir:
+                    updated = Path(temp_dir) / SETTINGS.name
+                    with updated.open("w") as config:
+                        json.dump(settings, config, ensure_ascii=False, indent=2)
+                        config.write("\n")
+                    # Conserva el modo y la ACL que permiten a Dux Greeter leer los ajustes.
+                    shutil.copystat(SETTINGS, updated)
+                    os.replace(updated, SETTINGS)
                 return
 
 
