@@ -11,7 +11,7 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 | Área | Detalle |
 |---|---|
 | Base | Arch Linux, kernel `linux-zen`, repos `core`/`extra`/`multilib` |
-| Escritorio | KDE Plasma 6 o Hyprland. Sesiones Wayland con SilentSDDM |
+| Escritorio | KDE Plasma 6 o Hyprland. Sesiones Wayland con SilentSDDM en Plasma o Dux Greeter en Hyprland |
 | Estética | Tema Brisa oscuro de KDE Plasma, con iconos y controles de ventana de Brisa. El panel superior reúne el menú, la bandeja del sistema y el reloj |
 | Plasma | Panel superior, dock flotante con aplicaciones ancladas y abiertas, Lámpara mágica y ventanas gelatinosas |
 | Hyprland | Ventanas en mosaico, fondo Ventura, bordes dorados, Dux Shell con lanzador, barra y centro de control |
@@ -28,7 +28,7 @@ Calamares arranca en Plasma desde la ISO. En el paso **Escritorio** elige **KDE 
 
 En Hyprland, **Win + Espacio** abre el lanzador, **Win + Intro** abre Foot y **Win + E** abre Nautilus. **Win + M** abre el centro de control de Dux Shell y **Win + /** muestra el resto de atajos. Dux Shell carga Ventura al iniciar y permite cambiar el fondo desde sus ajustes.
 
-La ISO incluye los paquetes necesarios para la sesión live y la instalación. **SilentSDDM y el fondo Ventura funcionan sin conexión** una vez creada la ISO. Calamares copia el sistema incluido en la imagen. El selector muestra una captura del escritorio elegido. Durante la instalación se usa esa captura como fondo.
+La ISO incluye los paquetes necesarios para la sesión live y la instalación. Los gestores de inicio de sesión y el fondo Ventura funcionan sin conexión una vez creada la ISO. Calamares copia el sistema incluido en la imagen. El selector muestra una captura del escritorio elegido. Durante la instalación se usa esa captura como fondo.
 
 ![Escritorio de GoldArch que se muestra durante la instalación](overlay/airootfs/usr/share/calamares/branding/goldarch/desktop-preview.png)
 
@@ -130,7 +130,7 @@ En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos g
 - **Nombre y branding:** `build.sh` (`iso_name`), `overlay/airootfs/etc/os-release`, `usr/share/calamares/branding/goldarch/`.
 - **Paquetes:** `overlay/packages.x86_64` (obligatorios) y `overlay/packages.optional` (AUR opcionales).
 - **ZRAM:** `overlay/airootfs/etc/systemd/zram-generator.conf`.
-- **Inicio de sesión:** SDDM usa [SilentSDDM](https://github.com/uiriansan/SilentSDDM) del AUR, con Ventura oscuro tanto en la portada del tema como al introducir la contraseña. La sesión live conserva el acceso automático, así que el tema se ve al cerrar sesión.
+- **Inicio de sesión en Plasma:** SDDM usa [SilentSDDM](https://github.com/uiriansan/SilentSDDM) del AUR, con Ventura oscuro tanto en la portada del tema como al introducir la contraseña. La sesión live conserva el acceso automático, así que el tema se ve al cerrar sesión.
 - **Fondos:** Ventura oscuro es el fondo inicial de la sesión live y de las nuevas cuentas. Gold Arch, con el logo reducido, está disponible en el selector de fondos de Plasma.
 - **Dock y barra de Plasma:** `overlay/airootfs/usr/share/goldarch/layout.js`.
 - **Hyprland:** `overlay/airootfs/etc/skel/.config/hypr/`. Dux Shell se instala desde los repositorios de Arch. Sus ajustes iniciales están en `/etc/skel/.config/dms/`; el fondo inicial se guarda en `/etc/skel/.local/state/dms/`. El tema GoldArch está en `/usr/share/goldarch/dux-goldarch.json`.
@@ -162,6 +162,22 @@ Si algún PKGBUILD del AUR no empaqueta bien en contenedor, puedes poner una cop
 En las instalaciones nuevas, **GRUB usa Ventura oscuro** como fondo del menú gráfico. Calamares coloca la imagen en `/boot/grub/ventura.jpg` antes de generar la configuración de GRUB.
 
 Después del menú, Plymouth muestra el logo de Gold Arch sobre negro en la ISO live y en las instalaciones nuevas. Pulsa **Esc** durante la pantalla gráfica para ver los mensajes de arranque. Para iniciar una vez en modo texto, puedes editar la entrada de arranque y quitar el parámetro `splash`.
+
+## Inicio de sesión en Hyprland
+
+Calamares activa Dux Greeter con greetd al elegir Hyprland. El bloqueo dentro
+de la sesión lo sigue gestionando Dux Shell. La ISO live y Plasma usan SilentSDDM.
+
+Para cambiar el inicio de sesión en una instalación existente de Hyprland,
+guarda tu trabajo y ejecuta estos comandos desde tu usuario normal:
+
+```bash
+pamac build dux-greeter-bin
+dms-greeter enable --compositor hyprland
+```
+
+Reinicia para ver el nuevo inicio de sesión. Puedes ejecutar `dms-greeter sync`
+si quieres aplicar al greeter el tema y el fondo de tu sesión.
 
 ## Actualizaciones de SilentSDDM
 

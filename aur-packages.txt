@@ -21,3 +21,6 @@ minecraft-launcher
 # Fuentes requeridas por el tema de SDDM del AUR.
 redhat-fonts
 sddm-silent-theme
+
+# Pantalla de inicio de sesión para Hyprland.
+dux-greeter-bin

@@ -132,6 +132,8 @@ sddm-kcm
 # --- Escritorio Hyprland ---
 hyprland
 dux-shell
+greetd
+dux-greeter-bin
 wtype
 grim
 slurp

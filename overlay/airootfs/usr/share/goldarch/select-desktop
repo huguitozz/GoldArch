@@ -25,8 +25,11 @@ if [[ ! -r /usr/share/wayland-sessions/$session.desktop ]]; then
   exit 1
 fi
 
-if [[ $session == hyprland && -f /etc/sddm.conf ]]; then
-  # El módulo displaymanager usa Plasma como sesión inicial. Conserva User
-  # y cambia Session únicamente dentro de su sección Autologin.
-  sed -i '/^\[Autologin\]$/,/^\[/ s/^Session=.*/Session=hyprland.desktop/' /etc/sddm.conf
+if [[ $session == hyprland ]]; then
+  command -v dms-greeter >/dev/null
+  getent passwd greeter >/dev/null
+  python /usr/share/goldarch/configure-greetd.py
+  # Dentro del chroot: prepara el siguiente arranque de la instalación.
+  systemctl disable sddm.service
+  systemctl enable --force greetd.service
 fi
