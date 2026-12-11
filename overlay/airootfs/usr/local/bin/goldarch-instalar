@@ -6,7 +6,8 @@ if [[ ${1:-} == --auto && $USER != live ]]; then
   exit 0
 fi
 image=/run/goldarch/airootfs.sfs
-if [[ ! -f $image || ! -r $image || ! -s $image ]]; then
+# La copia en RAM puede tener modo 0600. Calamares lee la imagen como root.
+if ! sudo -n /usr/bin/bash -c '[[ -f $1 && -r $1 && -s $1 ]]' _ "$image"; then
   message="No está disponible la imagen del sistema live. Reinicia desde el medio de GoldArch y vuelve a abrir el instalador."
   printf '%s\n' "$message" >&2
   kdialog --title "Instalar Gold Arch" --error "$message"
