@@ -5,22 +5,19 @@ set -euo pipefail
 case ${1:-} in
   plasma) remove=hyprland; session=plasma ;;
   hyprland) remove=plasma; session=hyprland ;;
-  both) remove=; session=plasma ;;
   *) echo "GoldArch: selección de escritorio inválida." >&2; exit 1 ;;
 esac
 
-if [[ -n $remove ]]; then
-  mapfile -t packages < "/usr/share/goldarch/packages-$remove"
-  installed=()
-  for package in "${packages[@]}"; do
-    if pacman -Qq -- "$package" >/dev/null 2>&1; then
-      installed+=("$package")
-    fi
-  done
-  if (( ${#installed[@]} )); then
-    # Respeta dependencias de las apps compartidas y de SilentSDDM.
-    pacman -Rs --noconfirm -- "${installed[@]}"
+mapfile -t packages < "/usr/share/goldarch/packages-$remove"
+installed=()
+for package in "${packages[@]}"; do
+  if pacman -Qq -- "$package" >/dev/null 2>&1; then
+    installed+=("$package")
   fi
+done
+if (( ${#installed[@]} )); then
+  # Respeta dependencias de las apps compartidas y de SilentSDDM.
+  pacman -Rs --noconfirm -- "${installed[@]}"
 fi
 
 if [[ ! -r /usr/share/wayland-sessions/$session.desktop ]]; then

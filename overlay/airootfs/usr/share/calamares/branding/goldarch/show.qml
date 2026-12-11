@@ -23,7 +23,7 @@ Rectangle {
         interval: 6000
         repeat: true
         running: presentation.activatedInCalamares
-        onTriggered: presentation.page = (presentation.page + 1) % (2 * presentation.messages.length)
+        onTriggered: presentation.page = (presentation.page + 1) % presentation.messages.length
     }
 
     Rectangle {
@@ -36,8 +36,7 @@ Rectangle {
         Image {
             anchors.fill: parent
             anchors.margins: 1
-            source: presentation.desktop === "hyprland" ||
-                    (presentation.desktop === "both" && presentation.page % 2 === 1)
+            source: presentation.desktop === "hyprland"
                     ? "hyprland-preview.jpg" : "desktop-preview.png"
             fillMode: Image.PreserveAspectCrop
             clip: true
@@ -80,7 +79,7 @@ Rectangle {
             color: "#fff3d4"
             font.pixelSize: Math.min(25, Math.max(16, presentation.width / 32))
             font.weight: Font.DemiBold
-            text: presentation.messages[presentation.page % presentation.messages.length]
+            text: presentation.messages[presentation.page]
         }
     }
 }

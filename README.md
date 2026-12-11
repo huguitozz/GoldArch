@@ -11,7 +11,7 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 | Área | Detalle |
 |---|---|
 | Base | Arch Linux, kernel `linux-zen`, repos `core`/`extra`/`multilib` |
-| Escritorio | KDE Plasma 6, Hyprland o ambos. Sesiones Wayland con SilentSDDM |
+| Escritorio | KDE Plasma 6 o Hyprland. Sesiones Wayland con SilentSDDM |
 | Estética | Tema Brisa oscuro de KDE Plasma, con iconos y controles de ventana de Brisa. El panel superior reúne el menú, la bandeja del sistema y el reloj |
 | Plasma | Panel superior, dock flotante con aplicaciones ancladas y abiertas, Lámpara mágica y ventanas gelatinosas |
 | Hyprland | Ventanas en mosaico, fondo Ventura, bordes dorados, Dux Shell con lanzador, barra y centro de control |
@@ -24,11 +24,11 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 
 ## Instalación y actualizaciones
 
-Calamares arranca en Plasma desde la ISO. En el paso **Escritorio** puedes elegir **KDE Plasma**, **Hyprland** o **KDE Plasma + Hyprland**. Las tres opciones funcionan sin conexión y traen las mismas aplicaciones de uso diario y juegos. Si instalas ambos, elige la sesión en SilentSDDM al iniciar sesión.
+Calamares arranca en Plasma desde la ISO. En el paso **Escritorio** elige **KDE Plasma** o **Hyprland**. Cada opción instala un único escritorio, funciona sin conexión y conserva las mismas aplicaciones de uso diario y juegos.
 
 En Hyprland, **Win + Espacio** abre el lanzador, **Win + Intro** abre Foot y **Win + E** abre Nautilus. **Win + M** abre el centro de control de Dux Shell y **Win + /** muestra el resto de atajos. Dux Shell carga Ventura al iniciar y permite cambiar el fondo desde sus ajustes.
 
-La ISO incluye los paquetes necesarios para la sesión live y la instalación. **SilentSDDM y el fondo Ventura funcionan sin conexión** una vez creada la ISO. Calamares copia el sistema incluido en la imagen. El selector muestra una captura del escritorio elegido. Durante la instalación se usa esa captura como fondo, y se alternan las dos si eliges ambos escritorios.
+La ISO incluye los paquetes necesarios para la sesión live y la instalación. **SilentSDDM y el fondo Ventura funcionan sin conexión** una vez creada la ISO. Calamares copia el sistema incluido en la imagen. El selector muestra una captura del escritorio elegido. Durante la instalación se usa esa captura como fondo.
 
 ![Escritorio de GoldArch que se muestra durante la instalación](overlay/airootfs/usr/share/calamares/branding/goldarch/desktop-preview.png)
 
