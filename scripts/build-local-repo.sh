@@ -14,6 +14,18 @@ BUILD="$ROOT/build-aur"
 LIST="$ROOT/aur-packages.txt"
 LOCAL="$ROOT/local-aur"
 
+selection=${1:-all}
+case "$selection" in
+  all) ;;
+  calamares)
+    [[ -f $REPO/goldarch-local.db.tar.zst ]] || {
+      echo "ERROR: primero construye el repositorio local completo." >&2
+      exit 1
+    }
+    ;;
+  *) echo "Uso: $0 [calamares]" >&2; exit 1 ;;
+esac
+
 export CURL_HOME="$BUILD/.curl-home"
 mkdir -p "$CURL_HOME"
 
@@ -32,6 +44,7 @@ lista() {
     [[ -z $raw || $raw == \#* ]] && continue
     opt=0; pkg=$raw
     if [[ $raw == \?* ]]; then opt=1; pkg=${raw#\?}; fi
+    [[ $selection == all || $pkg == "$selection" ]] || continue
     echo "$pkg $opt"
   done < "$LIST"
 }
@@ -87,6 +100,10 @@ procesar() {
   fi
   [[ -f $BUILD/$pkg/PKGBUILD ]] || { echo "ERROR: $BUILD/$pkg no tiene PKGBUILD." >&2; return 1; }
   build_pkg "$pkg" || return 1
+  if [[ $pkg == calamares ]]; then
+    # El binario recién compilado sustituye a cualquier Calamares de la caché.
+    rm -f -- "$REPO"/calamares-[0-9]*.pkg.tar.zst || return 1
+  fi
   cp -f "$BUILD/$pkg"/*.pkg.tar.zst "$REPO/" || return 1
   sudo pacman -U --noconfirm --needed "$BUILD/$pkg"/*.pkg.tar.zst || return 1
 }

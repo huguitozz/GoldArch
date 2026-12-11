@@ -155,7 +155,7 @@ Si algún PKGBUILD del AUR no empaqueta bien en contenedor, puedes poner una cop
 
 - **El tema no se aplica o se ve distinto:** prueba con una cuenta nueva. Plasma conserva la disposición que ya tiene guardada cada usuario.
 - **Un paquete opcional no compiló:** lo verás como `AVISO` en la salida de `build-local-repo.sh`. Puedes reintentar solo con `sudo rm -rf repo build-aur` y volver a lanzar el proceso, o dejar la ISO sin él.
-- **Calamares no abre y muestra `libkpmcore.so… cannot open shared object file`:** reconstruye la ISO desde el código actualizado. El script de contenedor comprueba la versión de KPMcore y reconstruye el repositorio local si el Calamares guardado se compiló con otra versión.
+- **Calamares no abre y muestra `libkpmcore.so… cannot open shared object file`:** reconstruye la ISO desde el código actualizado. El script de contenedor comprueba la versión de KPMcore y vuelve a compilar Calamares si se quedó desfasado al actualizar los índices de Arch. Si compilas directamente en Arch, actualiza el sistema y puedes reconstruir solo Calamares con `bash scripts/build-local-repo.sh calamares`.
 - **Error de Calamares `Failed to load preset ... linux.preset`:** corregido con `etc/calamares/modules/initcpio.conf` (`kernel: linux-zen`).
 
 ## Menú de GRUB y pantalla de arranque

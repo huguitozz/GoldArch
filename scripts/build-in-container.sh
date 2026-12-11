@@ -55,7 +55,7 @@ echo "==> Directorio: $ROOT"
   pacman -Syu --noconfirm --needed \
     archiso base-devel git sudo curl \
     sassc which glib2 libxml2 \
-    extra-cmake-modules ninja qt6-tools qt6-translations cmake
+    extra-cmake-modules ninja qt6-tools qt6-translations cmake kpmcore
 
   id builder &>/dev/null || useradd -m builder
   echo "builder ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/builder
@@ -98,16 +98,28 @@ echo "==> Directorio: $ROOT"
   # Si alguno llega corrupto o sin firma, se limpia la caché y se vuelve a intentar.
   sed "s|@REPO_DIR@|/work/repo|g" overlay/pacman.conf.build > /tmp/prefetch.pacman.conf
   mapfile -t PKGS < <(grep -vE "^[[:space:]]*(#|$)" overlay/packages.x86_64)
-  ok=0
-  for i in 1 2 3 4 5; do
-    if pacman --config /tmp/prefetch.pacman.conf -Syw --noconfirm "${PKGS[@]}"; then
-      ok=1; break
-    fi
-    echo "AVISO: descarga con errores (intento $i/5). Limpio la caché y reintento..."
-    rm -rf /var/cache/pacman/pkg/*
-    sleep 5
-  done
-  [[ $ok -eq 1 ]] || { echo "ERROR: no se pudieron descargar los paquetes tras 5 intentos." >&2; exit 1; }
+  predescargar() {
+    local intento
+    for intento in 1 2 3 4 5; do
+      if pacman --config /tmp/prefetch.pacman.conf -Syw --noconfirm "${PKGS[@]}"; then
+        return 0
+      fi
+      echo "AVISO: descarga con errores (intento $intento/5). Limpio la caché y reintento..."
+      rm -rf /var/cache/pacman/pkg/*
+      sleep 5
+    done
+    echo "ERROR: no se pudieron descargar los paquetes tras 5 intentos." >&2
+    return 1
+  }
+
+  predescargar
+  if ! bash scripts/repo-has-compatible-calamares.sh repo; then
+    echo "==> Reconstruyendo Calamares tras actualizar las bases de datos de Arch"
+    pacman -Su --noconfirm --needed kpmcore
+    sudo -u builder env CURL_HOME=/work/build-aur/.curl-home bash scripts/build-local-repo.sh calamares
+    rm -f -- /var/cache/pacman/pkg/calamares-[0-9]*.pkg.tar.zst
+    predescargar
+  fi
 
   # Por si la ISO anterior dejó work/ a medias
   rm -rf work/mkarchiso
