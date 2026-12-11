@@ -1,0 +1,11 @@
+# remove from airootfs!
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Package
+Target = plasma-desktop
+
+[Action]
+Description = Applying GoldArch desktop defaults...
+When = PostTransaction
+Exec = /usr/bin/bash /root/goldarch-desktop-defaults.sh

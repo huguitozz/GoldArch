@@ -49,7 +49,7 @@ file_permissions+=(
   ["/usr/local/bin/goldarch-perfil"]="0:0:755"
   ["/usr/local/bin/goldarch-primer-inicio"]="0:0:755"
   ["/usr/local/bin/goldarch-nvidia"]="0:0:755"
-  ["/root/customize_airootfs.sh"]="0:0:755"
+  ["/root/goldarch-desktop-defaults.sh"]="0:0:755"
   ["/usr/share/goldarch/live/goldarch-instalar.desktop"]="0:0:755"
   ["/etc/sudoers.d/goldarch-live"]="0:0:440"
 )

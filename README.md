@@ -113,7 +113,7 @@ overlay/
 - El usuario `live` se crea en la sesión live. El instalador copia la imagen base de la ISO y ejecuta `goldarch-postinstall` en el sistema instalado. El script elimina el autologin y el sudo sin contraseña de la sesión live, restaura el preset de mkinitcpio y bloquea la contraseña de root. Si falla un paso obligatorio, Calamares recibe el error. La desinstalación de Calamares se intenta durante la limpieza.
 
 El particionado automático con LUKS queda deshabilitado hasta validar el arranque de la raíz cifrada. En UEFI, la instalación de GRUB usa su propia entrada y conserva el cargador de respaldo de la ESP.
-- Brisa oscuro se configura en `/etc/xdg/kdeglobals`. Durante la compilación, `customize_airootfs.sh` instala `layout.js` como disposición inicial del tema para la sesión live y las nuevas cuentas.
+- Brisa oscuro se configura en `/etc/xdg/kdeglobals`. Durante la compilación, un hook de Pacman instala `layout.js` como disposición inicial del tema y compila la preferencia oscura para GTK.
 
 ## Controlador NVIDIA
 

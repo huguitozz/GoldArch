@@ -7,3 +7,6 @@ install -Dm0644 /usr/share/goldarch/layout.js "$layout_dir/org.kde.plasma.deskto
 
 # Compila también la preferencia oscura que leen GTK y los portales.
 glib-compile-schemas /usr/share/glib-2.0/schemas
+
+# Este script solo se necesita durante la construcción de la ISO.
+rm -- /root/goldarch-desktop-defaults.sh
