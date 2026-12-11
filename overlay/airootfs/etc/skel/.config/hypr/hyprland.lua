@@ -81,7 +81,7 @@ launch("SUPER + Slash", "foot -e less /usr/share/goldarch/hyprland-shortcuts.txt
 launch("SUPER + SHIFT + S", "bash /usr/share/goldarch/hyprland-screenshot")
 launch("SUPER + SHIFT + L", "dms ipc call lock lock")
 hl.bind("SUPER + Q", hl.dsp.window.close())
-hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "fullscreen" }))
+hl.bind("SUPER + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 hl.bind("SUPER + V", hl.dsp.window.float({ action = "toggle" }))
 hl.bind("SUPER + SHIFT + M", hl.dsp.exit())
 hl.bind("SUPER + mouse:272", hl.dsp.window.drag(), { mouse = true })
