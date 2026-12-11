@@ -26,7 +26,7 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 
 Calamares arranca en Plasma desde la ISO. En el paso **Escritorio** puedes elegir **KDE Plasma**, **Hyprland** o **KDE Plasma + Hyprland**. Las tres opciones funcionan sin conexión y traen las mismas aplicaciones de uso diario y juegos. Si instalas ambos, elige la sesión en SilentSDDM al iniciar sesión.
 
-En Hyprland, **Win + Espacio** abre el lanzador, **Win + Intro** abre Kitty y **Win + E** abre Nautilus. **Win + /** muestra el resto de atajos. Los indicadores de Waybar abren los controles de red, Bluetooth y sonido al pulsarlos.
+En Hyprland, **Win + Espacio** abre el lanzador, **Win + Intro** abre Kitty y **Win + E** abre Nautilus. **Win + M** abre el menú rápido de GoldArch y **Win + /** muestra el resto de atajos. Los indicadores de Waybar abren los controles de red, Bluetooth y sonido al pulsarlos.
 
 La ISO incluye los paquetes necesarios para la sesión live y la instalación. **SilentSDDM y el fondo Ventura funcionan sin conexión** una vez creada la ISO. Calamares copia el sistema incluido en la imagen. Durante la instalación muestra una captura de GoldArch sobre un fondo oscuro, con el texto de progreso sobre un degradado.
 

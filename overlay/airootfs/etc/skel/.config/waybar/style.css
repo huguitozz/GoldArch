@@ -5,8 +5,7 @@
 window#waybar {
     color: #eee8e0;
     background: rgba(24, 21, 28, 0.94);
-    border: 1px solid rgba(233, 184, 74, 0.24);
-    border-radius: 12px;
+    border-bottom: 1px solid rgba(233, 184, 74, 0.22);
 }
 #custom-launcher, #clock, #network, #bluetooth, #pulseaudio, #battery, #tray, #custom-lock {
     padding: 0 9px;
@@ -19,13 +18,16 @@ window#waybar {
     color: #d3cad6;
     padding: 0 8px;
     margin: 4px 2px;
-    border-radius: 7px;
+    min-height: 0;
+    min-width: 0;
+    border: 0;
+    border-radius: 4px;
     box-shadow: none;
     text-shadow: none;
 }
 #workspaces button.active {
-    background: #e9b84a;
-    color: #1b1416;
+    background: #453722;
+    color: #f0c46b;
 }
 #workspaces button.urgent, #battery.critical {
     color: #ff9a87;

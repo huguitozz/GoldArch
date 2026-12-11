@@ -5,6 +5,7 @@ Win + Intro          Abrir Kitty
 Win + E              Abrir Nautilus
 Win + B              Abrir Brave
 Win + Espacio        Buscar y abrir aplicaciones
+Win + M              Abrir el menú rápido de GoldArch
 Win + /              Consultar estos atajos
 Win + Q              Cerrar la ventana activa
 Win + F              Pantalla completa
@@ -18,4 +19,4 @@ Win + Mayús + L      Bloquear la sesión
 Win + Mayús + M      Cerrar sesión y volver a SilentSDDM
 
 En el panel, puedes abrir la configuración de red, Bluetooth y sonido
-pulsando sus indicadores. El botón GoldArch abre el lanzador.
+pulsando sus indicadores. El botón GoldArch abre el menú rápido.

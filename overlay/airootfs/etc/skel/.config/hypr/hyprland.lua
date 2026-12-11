@@ -17,7 +17,7 @@ end
 
 hl.config({
     general = {
-        gaps_in = 5,
+        gaps_in = 6,
         gaps_out = 12,
         border_size = 2,
         col = {
@@ -28,7 +28,7 @@ hl.config({
         layout = "dwindle",
     },
     decoration = {
-        rounding = 10,
+        rounding = 8,
         blur = { enabled = true, size = 5, passes = 2 },
         shadow = { enabled = true, range = 10, render_power = 3, color = 0xbb0b0910 },
     },
@@ -44,9 +44,13 @@ hl.config({
     },
 })
 hl.curve("goldarch", { type = "bezier", points = { {0.22, 1}, {0.36, 1} } })
+hl.curve("goldarchSpring", { type = "spring", mass = 1, stiffness = 238, damping = 24 })
+hl.animation({ leaf = "windows", enabled = true, speed = 5, spring = "goldarchSpring" })
 hl.animation({ leaf = "windowsIn", enabled = true, speed = 4, bezier = "goldarch", style = "popin 93%" })
 hl.animation({ leaf = "windowsOut", enabled = true, speed = 3, bezier = "goldarch", style = "popin 94%" })
 hl.animation({ leaf = "workspaces", enabled = true, speed = 4, bezier = "goldarch", style = "slide" })
+hl.animation({ leaf = "layersIn", enabled = true, speed = 3, bezier = "goldarch", style = "fade" })
+hl.animation({ leaf = "layersOut", enabled = true, speed = 2, bezier = "goldarch", style = "fade" })
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 hl.on("hyprland.start", function()
@@ -66,6 +70,7 @@ launch("SUPER + Return", "kitty")
 launch("SUPER + E", "nautilus")
 launch("SUPER + B", "brave")
 launch("SUPER + Space", "wofi --show drun")
+launch("SUPER + M", "bash /usr/share/goldarch/hyprland-menu")
 launch("SUPER + Slash", "kitty less /usr/share/goldarch/hyprland-shortcuts.txt")
 launch("SUPER + SHIFT + S", "bash /usr/share/goldarch/hyprland-screenshot")
 launch("SUPER + SHIFT + L", "loginctl lock-session")

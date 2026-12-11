@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Wofi devuelve una etiqueta. Solo se ejecutan las acciones de esta lista.
+set -euo pipefail
+
+options=(Aplicaciones Archivos Terminal Red Sonido Atajos Bloquear)
+if ! selected=$(printf '%s\n' "${options[@]}" |
+    wofi --dmenu --prompt 'Ir a…' --width 340 --height 320); then
+    exit 0
+fi
+
+case $selected in
+    Aplicaciones) exec wofi --show drun ;;
+    Archivos) exec nautilus ;;
+    Terminal) exec kitty ;;
+    Red) exec nm-connection-editor ;;
+    Sonido) exec pavucontrol ;;
+    Atajos) exec kitty less /usr/share/goldarch/hyprland-shortcuts.txt ;;
+    Bloquear) exec loginctl lock-session ;;
+esac
