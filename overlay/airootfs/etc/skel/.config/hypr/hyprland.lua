@@ -1,5 +1,15 @@
 -- GoldArch: mosaico, acentos dorados y atajos de escritorio.
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "auto" })
+-- Las pantallas virtuales pueden anunciar un tamaño físico que infla la escala automática.
+local is_vm = os.execute("systemd-detect-virt --vm --quiet") == true
+hl.monitor({ output = "", mode = "preferred", position = "auto", scale = is_vm and "1" or "auto" })
+
+if is_vm then
+    -- Evita multiplicadores adicionales del toolkit en la sesión virtual.
+    hl.env("QT_SCALE_FACTOR", "1")
+    hl.env("QT_SCREEN_SCALE_FACTORS", "")
+    hl.env("GDK_SCALE", "1")
+    hl.env("GDK_DPI_SCALE", "1")
+end
 hl.env("XCURSOR_THEME", "breeze_cursors")
 hl.env("XCURSOR_SIZE", "24")
 
