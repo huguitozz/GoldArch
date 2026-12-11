@@ -14,7 +14,7 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 | Escritorio | KDE Plasma 6, Hyprland o ambos. Sesiones Wayland con SilentSDDM |
 | Estética | Tema Brisa oscuro de KDE Plasma, con iconos y controles de ventana de Brisa. El panel superior reúne el menú, la bandeja del sistema y el reloj |
 | Plasma | Panel superior, dock flotante con aplicaciones ancladas y abiertas, Lámpara mágica y ventanas gelatinosas |
-| Hyprland | Ventanas en mosaico, fondo Ventura, bordes dorados, Waybar y lanzador Wofi |
+| Hyprland | Ventanas en mosaico, fondo Ventura, bordes dorados, Dux Shell con lanzador, barra y centro de control |
 | Instalador | Calamares gráfico, instalación sin conexión, BIOS y UEFI. GRUB usa `os-prober` para detectar otros sistemas como Windows |
 | Rendimiento | ZRAM (zstd, la mitad de la RAM, máx. 8 GB), `sysctl` para zram y juegos, planificador de E/S por tipo de disco, `earlyoom`, `fstrim.timer`, `reflector.timer`, `nowatchdog` y `zswap` desactivado |
 | Portátil / PC | Al instalar se detecta el tipo de equipo y se activan **TLP** y **`tlp-pd`** en portátiles. Puedes cambiar entre ahorro, equilibrado y rendimiento desde el icono de batería de KDE. En el primer inicio de sesión se pregunta de nuevo para confirmarlo. Se cambia cuando quieras con `goldarch-perfil laptop` o `goldarch-perfil desktop` |
@@ -26,7 +26,7 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 
 Calamares arranca en Plasma desde la ISO. En el paso **Escritorio** puedes elegir **KDE Plasma**, **Hyprland** o **KDE Plasma + Hyprland**. Las tres opciones funcionan sin conexión y traen las mismas aplicaciones de uso diario y juegos. Si instalas ambos, elige la sesión en SilentSDDM al iniciar sesión.
 
-En Hyprland, **Win + Espacio** abre el lanzador, **Win + Intro** abre Kitty y **Win + E** abre Nautilus. **Win + M** abre el menú rápido de GoldArch y **Win + /** muestra el resto de atajos. Los indicadores de Waybar abren los controles de red, Bluetooth y sonido al pulsarlos.
+En Hyprland, **Win + Espacio** abre el lanzador, **Win + Intro** abre Kitty y **Win + E** abre Nautilus. **Win + M** abre el centro de control de Dux Shell y **Win + /** muestra el resto de atajos. Dux Shell carga Ventura al iniciar y permite cambiar el fondo desde sus ajustes.
 
 La ISO incluye los paquetes necesarios para la sesión live y la instalación. **SilentSDDM y el fondo Ventura funcionan sin conexión** una vez creada la ISO. Calamares copia el sistema incluido en la imagen. Durante la instalación muestra una captura de GoldArch sobre un fondo oscuro, con el texto de progreso sobre un degradado.
 
@@ -133,7 +133,7 @@ En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos g
 - **Inicio de sesión:** SDDM usa [SilentSDDM](https://github.com/uiriansan/SilentSDDM) del AUR, con Ventura oscuro tanto en la portada del tema como al introducir la contraseña. La sesión live conserva el acceso automático, así que el tema se ve al cerrar sesión.
 - **Fondos:** Ventura oscuro es el fondo inicial de la sesión live y de las nuevas cuentas. Gold Arch, con el logo reducido, está disponible en el selector de fondos de Plasma.
 - **Dock y barra de Plasma:** `overlay/airootfs/usr/share/goldarch/layout.js`.
-- **Hyprland:** `overlay/airootfs/etc/skel/.config/hypr/`. La barra, el lanzador y las notificaciones se configuran en los directorios hermanos `waybar/`, `wofi/` y `mako/`.
+- **Hyprland:** `overlay/airootfs/etc/skel/.config/hypr/`. Dux Shell se instala desde los repositorios de Arch. Sus ajustes iniciales están en `/etc/skel/.config/dms/`; el fondo inicial se guarda en `/etc/skel/.local/state/dms/`. El tema GoldArch está en `/usr/share/goldarch/dux-goldarch.json`.
 - **Pasos del instalador:** `overlay/airootfs/etc/calamares/settings.conf`.
 
 ## Pendiente / ideas

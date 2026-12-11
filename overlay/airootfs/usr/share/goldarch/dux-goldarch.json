@@ -1,0 +1,15 @@
+{
+  "name": "GoldArch",
+  "primary": "#D6B678",
+  "primaryText": "#261B0D",
+  "primaryContainer": "#4C3B22",
+  "secondary": "#C6B9A7",
+  "surfaceTint": "#D6B678",
+  "surface": "#201E22",
+  "surfaceText": "#EEE8E5",
+  "surfaceVariant": "#302C32",
+  "surfaceVariantText": "#D2C7C4",
+  "background": "#17161A",
+  "backgroundText": "#EEE8E5",
+  "outline": "#7C7068"
+}

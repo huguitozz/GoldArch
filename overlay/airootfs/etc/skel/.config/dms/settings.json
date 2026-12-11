@@ -1,0 +1,33 @@
+{
+  "currentThemeName": "custom",
+  "customThemeFile": "/usr/share/goldarch/dux-goldarch.json",
+  "runDmsMatugenTemplates": false,
+  "runUserMatugenTemplates": false,
+  "generateThemeAtStartup": false,
+  "acLockTimeout": 600,
+  "batteryLockTimeout": 600,
+  "lockBeforeSuspend": true,
+  "customPowerActionLogout": "hyprctl dispatch 'hl.dsp.exit()'",
+  "barConfigs": [
+    {
+      "id": "default",
+      "name": "GoldArch",
+      "enabled": true,
+      "position": 0,
+      "screenPreferences": ["all"],
+      "showOnLastDisplay": true,
+      "leftWidgets": ["launcherButton", "workspaceSwitcher", "focusedWindow"],
+      "centerWidgets": ["clock"],
+      "rightWidgets": [
+        "systemTray",
+        "notificationButton",
+        "battery",
+        {"id": "controlCenterButton", "enabled": true, "showBrightnessIcon": true}
+      ],
+      "barLengthMode": "full",
+      "attachToScreenEdge": false,
+      "spacing": 4,
+      "innerPadding": 2
+    }
+  ]
+}

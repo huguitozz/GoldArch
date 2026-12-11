@@ -129,21 +129,13 @@ sddm-kcm
 
 # --- Escritorio Hyprland ---
 hyprland
-hyprpaper
-hyprlock
-hypridle
-waybar
-ttf-nerd-fonts-symbols-mono
-wofi
-mako
+dux-shell
+wtype
 grim
 slurp
 wl-clipboard
 brightnessctl
 playerctl
-network-manager-applet
-blueman
-pavucontrol
 xdg-desktop-portal-hyprland
 
 # --- Apps de uso diario ---
