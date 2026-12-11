@@ -19,6 +19,7 @@ less
 man-db
 man-pages
 bash-completion
+acl
 openssh
 rsync
 wget

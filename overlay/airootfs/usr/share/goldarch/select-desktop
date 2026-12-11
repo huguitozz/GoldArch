@@ -32,4 +32,16 @@ if [[ $session == hyprland ]]; then
   # Dentro del chroot: prepara el siguiente arranque de la instalación.
   systemctl disable sddm.service
   systemctl enable --force greetd.service
+
+  # Usa la sincronización de perfil de Dux, que no cambia PAM ni greetd.
+  # Si el enlace no se puede preparar, sigue disponible el tema de fábrica.
+  if [[ -n ${2:-} ]] && getent passwd "$2" >/dev/null; then
+    if ! (
+      install -d -o greeter -g greeter -m 3770 /var/cache/dms-greeter/users &&
+      usermod -aG greeter -- "$2" &&
+      runuser -u "$2" -- /usr/bin/dms-greeter sync --profile --yes
+    ); then
+      echo "GoldArch: no se pudo enlazar el tema del usuario con Dux Greeter." >&2
+    fi
+  fi
 fi

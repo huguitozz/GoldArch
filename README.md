@@ -166,7 +166,10 @@ Después del menú, Plymouth muestra el logo de Gold Arch sobre negro en la ISO 
 ## Inicio de sesión en Hyprland
 
 Calamares activa Dux Greeter con greetd al elegir Hyprland. El bloqueo dentro
-de la sesión lo sigue gestionando Dux Shell. La ISO live y Plasma usan SilentSDDM.
+de la sesión lo sigue gestionando Dux Shell. El instalador prepara el enlace de
+la cuenta inicial con el greeter usando la sincronización de perfiles de Dux.
+Las imágenes nuevas en carpetas privadas pueden requerir renovar el acceso con
+`dms-greeter sync --profile`. La ISO live y Plasma usan SilentSDDM.
 
 Para cambiar el inicio de sesión en una instalación existente de Hyprland,
 guarda tu trabajo y ejecuta estos comandos desde tu usuario normal:
