@@ -8,7 +8,7 @@ Win + Espacio        Buscar y abrir aplicaciones
 Win + M              Abrir el centro de control de Dux Shell
 Win + /              Consultar estos atajos
 Win + Q              Cerrar la ventana activa
-Win + F              Pantalla completa
+Win + F              Maximizar o restaurar la ventana activa
 Win + V              Alternar ventana flotante y mosaico
 Win + flechas        Cambiar el foco
 Win + 1…0            Cambiar de espacio de trabajo
