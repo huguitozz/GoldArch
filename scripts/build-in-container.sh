@@ -73,7 +73,11 @@ echo "==> Directorio: $ROOT"
       [[ -z $pkg || $pkg == \#* || $pkg == \?* ]] && continue
       grep -qxF -- "$pkg" <<< "$entradas" || return 1
     done < aur-packages.txt
-    bash scripts/repo-has-desktop-chooser.sh repo
+    bash scripts/repo-has-desktop-chooser.sh repo || return 1
+    if ! bash scripts/repo-has-compatible-calamares.sh repo; then
+      echo "==> Calamares se reconstruirá para la versión actual de KPMcore"
+      return 1
+    fi
   }
 
   if repo_completo; then

@@ -22,6 +22,9 @@ command -v mkarchiso >/dev/null || die "falta archiso:  sudo pacman -S archiso"
 bash "$ROOT/scripts/repo-has-desktop-chooser.sh" "$REPO_DIR" \
   || die "Calamares no incluye el selector de escritorio. Reconstruye el repositorio local con ./scripts/build-local-repo.sh."
 
+bash "$ROOT/scripts/repo-has-compatible-calamares.sh" "$REPO_DIR" \
+  || die "Calamares no coincide con la versión de KPMcore del repositorio. Reconstruye el repositorio local con ./scripts/build-local-repo.sh."
+
 echo "==> Preparando el perfil en $PROFILE (partiendo de releng)"
 rm -rf "$PROFILE" "$WORK/mkarchiso"
 mkdir -p "$WORK" "$OUT"
