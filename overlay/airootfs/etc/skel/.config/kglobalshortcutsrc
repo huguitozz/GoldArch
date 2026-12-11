@@ -1,5 +1,5 @@
 [services][org.gnome.Nautilus.desktop]
 _launch=Meta+E
 
-[services][kitty.desktop]
+[services][foot.desktop]
 _launch=Meta+Return

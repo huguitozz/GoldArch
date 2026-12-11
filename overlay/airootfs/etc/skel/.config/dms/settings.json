@@ -4,6 +4,7 @@
   "runDmsMatugenTemplates": false,
   "runUserMatugenTemplates": false,
   "generateThemeAtStartup": false,
+  "syncModeWithPortal": true,
   "acLockTimeout": 600,
   "batteryLockTimeout": 600,
   "lockBeforeSuspend": true,
@@ -21,7 +22,7 @@
       "rightWidgets": [
         "systemTray",
         "notificationButton",
-        "battery",
+        {"id": "battery", "enabled": true},
         {"id": "controlCenterButton", "enabled": true, "showBrightnessIcon": true}
       ],
       "barLengthMode": "full",

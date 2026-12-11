@@ -1,5 +1,7 @@
 [General]
 ColorScheme=BreezeDark
+TerminalApplication=foot
+TerminalService=foot.desktop
 
 [Icons]
 Theme=breeze

@@ -54,7 +54,7 @@ hl.animation({ leaf = "layersOut", enabled = true, speed = 2, bezier = "goldarch
 hl.gesture({ fingers = 3, direction = "horizontal", action = "workspace" })
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("dms run")
+    hl.exec_cmd("python /usr/share/goldarch/dms-power-widget.py; exec dms run")
     hl.exec_cmd("/usr/local/bin/goldarch-primer-inicio")
 end)
 
@@ -62,12 +62,12 @@ local function launch(keys, command)
     hl.bind(keys, hl.dsp.exec_cmd(command))
 end
 
-launch("SUPER + Return", "kitty")
+launch("SUPER + Return", "foot")
 launch("SUPER + E", "nautilus")
 launch("SUPER + B", "brave")
 launch("SUPER + Space", "dms ipc call spotlight toggle")
 launch("SUPER + M", "dms ipc call control-center toggle")
-launch("SUPER + Slash", "kitty less /usr/share/goldarch/hyprland-shortcuts.txt")
+launch("SUPER + Slash", "foot -e less /usr/share/goldarch/hyprland-shortcuts.txt")
 launch("SUPER + SHIFT + S", "bash /usr/share/goldarch/hyprland-screenshot")
 launch("SUPER + SHIFT + L", "dms ipc call lock lock")
 hl.bind("SUPER + Q", hl.dsp.window.close())

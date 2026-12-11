@@ -42,4 +42,8 @@ case "$eleccion" in
   *) exit 0 ;;
 esac
 
+if [[ :${XDG_CURRENT_DESKTOP:-}: == *:Hyprland:* ]]; then
+  python /usr/share/goldarch/dms-power-widget.py
+fi
+
 touch "$FLAG"

@@ -23,7 +23,7 @@ tareas.currentConfigGroup = ["General"];
 tareas.writeConfig("launchers", [
     "applications:org.gnome.Nautilus.desktop",
     "applications:brave-browser.desktop",
-    "applications:kitty.desktop",
+    "applications:foot.desktop",
     "applications:steam.desktop",
     "applications:systemsettings.desktop"
 ]);

@@ -20,15 +20,15 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 | Portátil / PC | Al instalar se detecta el tipo de equipo y se activan **TLP** y **`tlp-pd`** en portátiles. Puedes cambiar entre ahorro, equilibrado y rendimiento desde el icono de batería de KDE. En el primer inicio de sesión se pregunta de nuevo para confirmarlo. Se cambia cuando quieras con `goldarch-perfil laptop` o `goldarch-perfil desktop` |
 | Gaming | Steam, Lutris, Heroic Games Launcher, launcher oficial de Minecraft (Java Edition), Wine, GameMode, MangoHud, Gamescope, Vulkan 32 y 64 bits, `vm.max_map_count` alto |
 | NVIDIA | En el primer inicio detecta tarjetas compatibles y ofrece instalar `nvidia-open-dkms` para Zen. También se puede iniciar con `sudo goldarch-nvidia` |
-| Apps | LibreOffice (interfaz en español), Brave, Discord, Nautilus (explorador predeterminado), Kitty, Konsole, Kate, Okular, Gwenview, Spectacle, **Pamac** (gestor gráfico: pacman y AUR; sin Snap), mpv |
+| Apps | LibreOffice (interfaz en español), Brave, Discord, Nautilus (explorador predeterminado), Foot, Konsole, Kate, Okular, Gwenview, Spectacle, **Pamac** (gestor gráfico: pacman y AUR; sin Snap), mpv |
 
 ## Instalación y actualizaciones
 
 Calamares arranca en Plasma desde la ISO. En el paso **Escritorio** puedes elegir **KDE Plasma**, **Hyprland** o **KDE Plasma + Hyprland**. Las tres opciones funcionan sin conexión y traen las mismas aplicaciones de uso diario y juegos. Si instalas ambos, elige la sesión en SilentSDDM al iniciar sesión.
 
-En Hyprland, **Win + Espacio** abre el lanzador, **Win + Intro** abre Kitty y **Win + E** abre Nautilus. **Win + M** abre el centro de control de Dux Shell y **Win + /** muestra el resto de atajos. Dux Shell carga Ventura al iniciar y permite cambiar el fondo desde sus ajustes.
+En Hyprland, **Win + Espacio** abre el lanzador, **Win + Intro** abre Foot y **Win + E** abre Nautilus. **Win + M** abre el centro de control de Dux Shell y **Win + /** muestra el resto de atajos. Dux Shell carga Ventura al iniciar y permite cambiar el fondo desde sus ajustes.
 
-La ISO incluye los paquetes necesarios para la sesión live y la instalación. **SilentSDDM y el fondo Ventura funcionan sin conexión** una vez creada la ISO. Calamares copia el sistema incluido en la imagen. Durante la instalación muestra una captura de GoldArch sobre un fondo oscuro, con el texto de progreso sobre un degradado.
+La ISO incluye los paquetes necesarios para la sesión live y la instalación. **SilentSDDM y el fondo Ventura funcionan sin conexión** una vez creada la ISO. Calamares copia el sistema incluido en la imagen. El selector muestra una captura del escritorio elegido. Durante la instalación se usa esa captura como fondo, y se alternan las dos si eliges ambos escritorios.
 
 ![Escritorio de GoldArch que se muestra durante la instalación](overlay/airootfs/usr/share/calamares/branding/goldarch/desktop-preview.png)
 
@@ -122,8 +122,8 @@ En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos g
 ## Atajos de teclado
 
 - **Windows+E** abre Nautilus (Archivos).
-- **Windows+Enter** abre Kitty.
-- En Kitty, **Ctrl+C** copia al portapapeles del sistema, **Ctrl+V** pega y **Ctrl+Shift+C** envía la interrupción de terminal.
+- **Windows+Enter** abre Foot.
+- En Foot, **Ctrl+C** copia al portapapeles del sistema, **Ctrl+V** pega y **Ctrl+Shift+C** envía la interrupción de terminal.
 
 ## Personalizar
 

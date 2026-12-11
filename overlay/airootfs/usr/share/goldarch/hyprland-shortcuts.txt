@@ -1,7 +1,7 @@
 Atajos de GoldArch en Hyprland
 =============================
 
-Win + Intro          Abrir Kitty
+Win + Intro          Abrir Foot
 Win + E              Abrir Nautilus
 Win + B              Abrir Brave
 Win + Espacio        Buscar y abrir aplicaciones
