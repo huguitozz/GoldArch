@@ -10,6 +10,10 @@ intel-ucode
 amd-ucode
 mkinitcpio
 mkinitcpio-archiso
+# Herramientas de la ISO para copia a RAM y arranque PXE.
+pv
+mkinitcpio-nfs-utils
+nbd
 plymouth
 sudo
 nano
