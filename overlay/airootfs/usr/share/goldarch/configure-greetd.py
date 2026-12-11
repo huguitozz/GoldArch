@@ -2,6 +2,7 @@
 
 import configparser
 import json
+import shutil
 from pathlib import Path
 
 sddm = configparser.ConfigParser(interpolation=None)
@@ -23,3 +24,22 @@ if autologin:
     )
 
 Path("/etc/greetd/config.toml").write_text(config)
+
+
+# El login arranca como greeter, antes de que exista una sesión de usuario.
+# Inicializa la caché que lee Dux sin enlazarla al directorio personal.
+cache = Path("/var/cache/dms-greeter")
+cache.mkdir(mode=0o750, parents=True, exist_ok=True)
+shutil.chown(cache, user="greeter", group="greeter")
+defaults = Path("/etc/skel")
+for filename, source in (
+    ("settings.json", defaults / ".config/dms/settings.json"),
+    ("session.json", defaults / ".local/state/dms/session.json"),
+):
+    data = source.read_bytes()
+    try:
+        with (cache / filename).open("xb") as target:
+            target.write(data)
+    except FileExistsError:
+        # Conserva una configuración ya sincronizada por el usuario.
+        pass
