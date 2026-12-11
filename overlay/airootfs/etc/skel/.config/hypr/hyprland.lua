@@ -26,6 +26,8 @@ local function xkb(option, fallback)
 end
 
 hl.config({
+    -- Evita cambios de modo HDR al entrar en pantalla completa (p. ej. en Brave).
+    render = { cm_auto_hdr = 0 },
     general = {
         gaps_in = 6,
         gaps_out = 12,
