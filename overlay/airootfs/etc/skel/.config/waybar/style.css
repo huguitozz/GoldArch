@@ -1,5 +1,5 @@
 * {
-    font-family: Inter, sans-serif;
+    font-family: Inter, "Symbols Nerd Font Mono", sans-serif;
     font-size: 12px;
 }
 window#waybar {
@@ -7,7 +7,7 @@ window#waybar {
     background: rgba(24, 21, 28, 0.94);
     border-bottom: 1px solid rgba(233, 184, 74, 0.22);
 }
-#custom-launcher, #clock, #network, #bluetooth, #pulseaudio, #battery, #tray, #custom-lock {
+#custom-launcher, #clock, #network, #bluetooth, #backlight, #pulseaudio, #battery, #tray, #custom-lock {
     padding: 0 9px;
 }
 #custom-launcher, #clock {
@@ -34,4 +34,20 @@ window#waybar {
 }
 #battery.warning, #network.disconnected {
     color: #f0c46b;
+}
+
+#window {
+    color: #d3cad6;
+    margin-left: 8px;
+    padding: 0 8px;
+}
+#network, #bluetooth, #backlight, #pulseaudio, #battery, #custom-lock {
+    font-family: "Symbols Nerd Font Mono";
+    font-size: 15px;
+}
+#bluetooth.connected {
+    color: #f0c46b;
+}
+#bluetooth.off, #bluetooth.disabled, #pulseaudio.muted {
+    color: #a39aa8;
 }

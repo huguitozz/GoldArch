@@ -19,4 +19,6 @@ Win + Mayús + L      Bloquear la sesión
 Win + Mayús + M      Cerrar sesión y volver a SilentSDDM
 
 En el panel, puedes abrir la configuración de red, Bluetooth y sonido
-pulsando sus indicadores. El botón GoldArch abre el menú rápido.
+pulsando sus indicadores. El brillo se ajusta con la rueda o los clics.
+Haz clic derecho en el título de la ventana para cerrarla.
+El botón GoldArch abre el menú rápido.
