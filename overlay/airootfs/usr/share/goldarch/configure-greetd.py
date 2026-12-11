@@ -14,7 +14,7 @@ vt = 1
 
 [default_session]
 user = "greeter"
-command = "/usr/bin/dms-greeter --command hyprland"
+command = "/usr/bin/dms-greeter --command hyprland -C /usr/share/goldarch/greeter-hyprland.lua"
 """
 if autologin:
     config += (
