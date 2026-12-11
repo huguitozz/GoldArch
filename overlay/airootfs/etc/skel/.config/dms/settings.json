@@ -5,6 +5,7 @@
   "runUserMatugenTemplates": false,
   "generateThemeAtStartup": false,
   "syncModeWithPortal": true,
+  "greeterFollowLockScreen": true,
   "acLockTimeout": 600,
   "batteryLockTimeout": 600,
   "lockBeforeSuspend": true,
