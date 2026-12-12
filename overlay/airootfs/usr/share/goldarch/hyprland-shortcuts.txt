@@ -9,6 +9,7 @@ Win + M              Abrir el centro de control de Dux Shell
 Win + /              Consultar estos atajos
 Win + Q              Cerrar la ventana activa
 Win + F              Maximizar o restaurar la ventana activa
+Win + Mayús + F      Entrar o salir de pantalla completa
 Win + V              Alternar ventana flotante y mosaico
 Win + flechas        Cambiar el foco
 Win + 1…0            Cambiar de espacio de trabajo

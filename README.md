@@ -136,7 +136,7 @@ En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos g
 | Windows + Mayús + S | Seleccionar una región con Spectacle | Copiar una región al portapapeles |
 | Windows + Mayús + Impr Pant | Seleccionar una región con Spectacle | — |
 
-En Hyprland, **Windows + F** maximiza o restaura la ventana con la barra superior visible. **F11** activa la pantalla completa en Brave. GoldArch desactiva el cambio automático a HDR (`cm_auto_hdr = 0`) para evitar que la imagen pierda color al entrar en pantalla completa.
+En Hyprland, **Windows + F** maximiza o restaura la ventana con la barra superior visible. **Windows + Mayús + F** alterna la pantalla completa de la ventana activa y oculta la barra superior al entrar. **F11** activa la pantalla completa en Brave. GoldArch desactiva el cambio automático a HDR (`cm_auto_hdr = 0`) para evitar que la imagen pierda color al entrar en pantalla completa.
 
 **Windows + Espacio** abre el lanzador de Dux Shell, **Windows + M** abre el centro de control y **Windows + /** muestra la lista de atajos.
 
