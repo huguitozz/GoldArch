@@ -1,8 +1,9 @@
 # Gold Arch
 
-Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gaming, con Brisa oscuro y un dock de aplicaciones.
+GoldArch es una distribución basada en Arch Linux para uso diario y juegos. Arranca desde el USB con KDE Plasma y permite instalar **Plasma con Brisa oscuro** o **Hyprland con Dux Shell**.
 
-> **Estado: en desarrollo.** La ISO ya se ha probado y funciona correctamente. También se ha comprobado que la actualización del sistema con `sudo pacman -Syu` funciona. La instalación junto a Windows y el arranque de ambos sistemas siguen pendientes de prueba.
+> **Estado del proyecto · 12 de diciembre de 2026**
+> GoldArch funciona en las pruebas realizadas. Se han probado la compilación de la ISO, la sesión live desde USB, la instalación con Calamares, el arranque de GoldArch desde GRUB y la actualización con `sudo pacman -Syu`. También se han usado los dos escritorios durante las pruebas.
 
 <p align="center"><img src="docs/logo.png" width="420" alt="Gold Arch"></p>
 
@@ -24,16 +25,23 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 
 ## Instalación y actualizaciones
 
-Calamares arranca en Plasma desde la ISO. En el paso **Escritorio** elige **KDE Plasma** o **Hyprland**. Cada opción instala un único escritorio, funciona sin conexión y conserva las mismas aplicaciones de uso diario y juegos.
+Calamares arranca en Plasma desde la ISO. En el paso **Escritorio** elige **KDE Plasma** o **Hyprland**. Cada opción instala un único escritorio, funciona sin conexión y conserva las mismas aplicaciones de uso diario y juegos. Calamares propone un nombre de equipo editable a partir de tu primer nombre. Por ejemplo, si escribes Hugo, sugiere `hugo-goldarch`.
 
-En Hyprland, **Win + Espacio** abre el lanzador, **Win + Intro** abre Foot y **Win + E** abre Nautilus. **Win + M** abre el centro de control de Dux Shell y **Win + /** muestra el resto de atajos. Dux Shell carga Ventura al iniciar y permite cambiar el fondo desde sus ajustes.
+Los dos escritorios usan Ventura como fondo inicial. Puedes cambiarlo desde los ajustes de Plasma o Dux Shell. El fondo con el logotipo de GoldArch también está disponible.
 
 La ISO incluye los paquetes necesarios para la sesión live y la instalación. Los gestores de inicio de sesión y el fondo Ventura funcionan sin conexión una vez creada la ISO. Calamares copia el sistema incluido en la imagen. El selector muestra una captura del escritorio elegido. Durante la instalación se usa esa captura como fondo.
 
-![Escritorio de GoldArch que se muestra durante la instalación](overlay/airootfs/usr/share/calamares/branding/goldarch/desktop-preview.png)
+| KDE Plasma | Hyprland con Dux Shell |
+| --- | --- |
+| ![Vista previa de Plasma](overlay/airootfs/usr/share/calamares/branding/goldarch/desktop-preview.png) | ![Vista previa de Hyprland](overlay/airootfs/usr/share/calamares/branding/goldarch/hyprland-preview.jpg) |
 
-- **Arch y KDE Plasma:** ejecuta `sudo pacman -Syu` para actualizar Plasma, KWin, el kernel Zen y los demás paquetes de los repositorios oficiales.
+### Aplicaciones y actualizaciones
+
+Plasma incluye Pamac y Discover. Hyprland incluye solo Pamac como tienda gráfica. Ambos escritorios tienen Flathub y las actualizaciones de Flatpak activadas en Pamac. Snap viene instalado como dependencia de Pamac y está desactivado por defecto. Las búsquedas de Pamac incluyen los repositorios oficiales, AUR y Flatpak.
+
+- **Repositorios oficiales:** ejecuta `sudo pacman -Syu` para actualizar el escritorio elegido, el kernel Zen y los demás paquetes de los repositorios oficiales.
 - **AUR:** aplica en Pamac las actualizaciones de SilentSDDM, Brave, Heroic y otros paquetes del AUR. La ISO trae habilitadas las opciones **AUR** y **Buscar actualizaciones del AUR**. El fondo Ventura se conserva al actualizar el tema.
+- **Flatpak** se actualiza desde Pamac o con `flatpak update`. En Plasma también puedes usar Discover.
 
 ## Arranque dual
 
@@ -84,7 +92,6 @@ run_archiso -u -i out/goldarch-*.iso
 ### Notas
 
 - Si `mkarchiso` falla por un paquete inexistente, quítalo o cámbialo en `overlay/packages.x86_64`.
-- Plasma incluye Pamac y Discover. Hyprland incluye solo Pamac como tienda gráfica. Ambos escritorios tienen Flathub y las actualizaciones de Flatpak activadas en Pamac.
 - Si falla la compilación de algún paquete obligatorio del AUR, mira `aur-packages.txt` (prueba la variante `-git`). `build-local-repo.sh` comprueba antes de compilar que existan.
 - Si `makepkg` falla con `mv: cannot stat '...file.part'`, suele ser un `.curlrc` con `-O` o una descarga a medias. Los scripts ya usan `CURL_HOME` limpio y reintentan 3 veces.
 - `build-local-repo.sh` instala los paquetes compilados en tu sistema porque los siguientes los necesitan como dependencia. Hazlo mejor dentro de una VM o contenedor de Arch.
@@ -110,6 +117,7 @@ overlay/
 ## Cómo funciona por dentro
 
 - La ISO usa la **squashfs de archiso como sistema a instalar** (Calamares la despliega con `unpackfs`). La imagen contiene los dos escritorios. Después de copiarla, Calamares retira los paquetes exclusivos del escritorio descartado y conserva las aplicaciones compartidas.
+- Al arrancar, `goldarch-live-setup` localiza `airootfs.sfs` en la RAM o en el medio de arranque y crea el enlace `/run/goldarch/airootfs.sfs`. El lanzador comprueba la imagen con permisos de administrador para poder leer también las copias privadas de root.
 - El usuario `live` se crea en la sesión live. El instalador copia la imagen base de la ISO y ejecuta `goldarch-postinstall` en el sistema instalado. El script elimina el autologin y el sudo sin contraseña de la sesión live, restaura el preset de mkinitcpio y bloquea la contraseña de root. Si falla un paso obligatorio, Calamares recibe el error. La desinstalación de Calamares se intenta durante la limpieza.
 
 El particionado automático con LUKS queda deshabilitado hasta validar el arranque de la raíz cifrada. En UEFI, la instalación de GRUB usa su propia entrada y conserva el cargador de respaldo de la ESP.
@@ -121,9 +129,18 @@ En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos g
 
 ## Atajos de teclado
 
-- **Windows+E** abre Nautilus (Archivos).
-- **Windows+Enter** abre Foot.
-- En Foot, **Ctrl+C** copia al portapapeles del sistema, **Ctrl+V** pega y **Ctrl+Shift+C** envía la interrupción de terminal.
+| Atajo | Plasma | Hyprland |
+| --- | --- | --- |
+| Windows + E | Abrir Nautilus | Abrir Nautilus |
+| Windows + Intro | Abrir Foot | Abrir Foot |
+| Windows + Mayús + S | Seleccionar una región con Spectacle | Copiar una región al portapapeles |
+| Windows + Mayús + Impr Pant | Seleccionar una región con Spectacle | — |
+
+En Hyprland, **Windows + F** maximiza o restaura la ventana con la barra superior visible. **F11** activa la pantalla completa en Brave. GoldArch desactiva el cambio automático a HDR (`cm_auto_hdr = 0`) para evitar que la imagen pierda color al entrar en pantalla completa.
+
+**Windows + Espacio** abre el lanzador de Dux Shell, **Windows + M** abre el centro de control y **Windows + /** muestra la lista de atajos.
+
+En Foot, **Ctrl+C** copia al portapapeles del sistema, **Ctrl+V** pega y **Ctrl+Shift+C** envía la interrupción de terminal.
 
 ## Personalizar
 
@@ -136,9 +153,11 @@ En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos g
 - **Hyprland:** `overlay/airootfs/etc/skel/.config/hypr/`. Dux Shell se instala desde los repositorios de Arch. Sus ajustes iniciales están en `/etc/skel/.config/dms/`; el fondo inicial se guarda en `/etc/skel/.local/state/dms/`. El tema GoldArch está en `/usr/share/goldarch/dux-goldarch.json`.
 - **Pasos del instalador:** `overlay/airootfs/etc/calamares/settings.conf`.
 
-## Pendiente / ideas
+## Pruebas pendientes
 
-- Probar la instalación junto a Windows en una VM UEFI y comprobar que ambos sistemas arrancan desde GRUB.
+- Instalar junto a Windows y arrancar ambos sistemas desde GRUB en UEFI.
+- Probar la próxima ISO completa con el lanzador corregido en modo de copia a RAM, la sugerencia de nombre de equipo y las nuevas variantes de Pamac. Comprobar la instalación y actualización de aplicaciones desde Flathub en ambos escritorios.
+- Verificar las capturas en Plasma y el color al pulsar F11 en Brave en el monitor afectado.
 
 ## Paquetes AUR locales (`local-aur/`)
 
