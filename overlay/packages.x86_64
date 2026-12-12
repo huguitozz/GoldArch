@@ -178,6 +178,7 @@ gst-plugins-ugly
 
 # --- Gaming ---
 steam
+modrinth-app
 wine
 winetricks
 lutris
