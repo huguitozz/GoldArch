@@ -85,6 +85,7 @@ wireplumber
 
 # --- Gráficos (Mesa libre; NVIDIA se instala con goldarch-nvidia) ---
 mesa
+intel-media-driver
 vulkan-icd-loader
 vulkan-tools
 vulkan-radeon
@@ -150,6 +151,8 @@ xdg-desktop-portal-hyprland
 
 # --- Apps de uso diario ---
 nautilus
+gvfs-mtp
+gvfs-smb
 konsole
 foot
 kate
@@ -176,7 +179,10 @@ gst-plugins-ugly
 # --- Gaming ---
 steam
 wine
+winetricks
 lutris
+umu-launcher
+innoextract
 gamemode
 lib32-gamemode
 mangohud
