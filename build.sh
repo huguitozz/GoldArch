@@ -110,6 +110,12 @@ fi
 # --- overlay propio ----------------------------------------------------------
 cp -a "$OVERLAY/airootfs/." "$AIR/"
 
+# libpamac-full requiere snapd. Evita también la activación por socket.
+mkdir -p "$AIR/etc/systemd/system"
+for unit in snapd.service snapd.socket; do
+  ln -sfn /dev/null "$AIR/etc/systemd/system/$unit"
+done
+
 # Calamares conserva las apps comunes y retira solo los paquetes del escritorio no elegido.
 for desktop in Plasma Hyprland; do
   manifest="$AIR/usr/share/goldarch/packages-${desktop,,}"

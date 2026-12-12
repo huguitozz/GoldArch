@@ -133,6 +133,7 @@ xdg-desktop-portal-kde
 kde-gtk-config
 kwallet-pam
 sddm-kcm
+discover
 
 # --- Escritorio Hyprland ---
 hyprland
@@ -160,7 +161,6 @@ kcalc
 filelight
 partitionmanager
 flatpak
-discover
 packagekit-qt6
 base-devel
 libreoffice-still
@@ -197,8 +197,11 @@ libdbusmenu-glib
 # --- Del repo local (AUR compilado con scripts/build-local-repo.sh) ---
 calamares
 ckbcomp
-libpamac-aur
-pamac-aur
+snapd
+snapd-glib
+libpamac-full
+pamac-cli
+pamac-all
 brave-bin
 heroic-games-launcher-bin
 minecraft-launcher

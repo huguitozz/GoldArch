@@ -84,7 +84,7 @@ run_archiso -u -i out/goldarch-*.iso
 ### Notas
 
 - Si `mkarchiso` falla por un paquete inexistente, quítalo o cámbialo en `overlay/packages.x86_64`.
-- El gestor de software es `libpamac-aur` + `pamac-aur` (AUR, sin Snap). No uses `pamac-aur` junto a `libpamac-full`: `pamac-aur` exige `libpamac-aur>=12` y `libpamac-full` entra en conflicto con ese paquete y además depende de `snapd`.
+- Plasma incluye Pamac y Discover. Hyprland incluye solo Pamac como tienda gráfica. Ambos escritorios tienen Flathub y las actualizaciones de Flatpak activadas en Pamac.
 - Si falla la compilación de algún paquete obligatorio del AUR, mira `aur-packages.txt` (prueba la variante `-git`). `build-local-repo.sh` comprueba antes de compilar que existan.
 - Si `makepkg` falla con `mv: cannot stat '...file.part'`, suele ser un `.curlrc` con `-O` o una descarga a medias. Los scripts ya usan `CURL_HOME` limpio y reintentan 3 veces.
 - `build-local-repo.sh` instala los paquetes compilados en tu sistema porque los siguientes los necesitan como dependencia. Hazlo mejor dentro de una VM o contenedor de Arch.
@@ -145,7 +145,7 @@ En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos g
 Si algún PKGBUILD del AUR no empaqueta bien en contenedor, puedes poner una copia corregida en
 `local-aur/<nombre>/PKGBUILD`: `build-local-repo.sh` la usa en lugar del AUR. La receta local de Calamares habilita el módulo `packagechooser`. El script de contenedor reconstruye el repositorio local si su Calamares se compiló sin ese módulo.
 
-- Pamac en la ISO es **12.x** (`libpamac-aur` + `pamac-aur`). No uses `libpamac-flatpak` (11.7) con `pamac-cli` 12: Meson falla con *need pamac >=12.0 found 11.7.4*. GoldArch incluye Flathub en Plasma e Hyprland para Pamac y Discover. Al actualizar manualmente `libpamac-aur` desde el AUR, conserva `ENABLE_FLATPAK=1` en el PKGBUILD. La receta original desactiva el complemento.
+- La ISO usa las recetas del AUR `libpamac-full`, `pamac-cli` y `pamac-all`. La biblioteca incluye Flatpak de serie. Snap es una dependencia de compilación y ejecución de esta variante. GoldArch deja `snapd.service` y `snapd.socket` enmascarados y la integración de Snap desactivada en Pamac.
 
 ## Si falla la construcción
 

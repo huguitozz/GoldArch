@@ -7,11 +7,12 @@
 ckbcomp
 calamares
 
-# Pamac 12: libpamac-aur + pamac-aur (mismas versiones).
-# libpamac-flatpak es 11.7 y rompe pamac-cli 12 ("need >=12.0 found 11.7.4").
-# libpamac-full 12 arrastra snapd. build-local-repo.sh activa ENABLE_FLATPAK en libpamac-aur.
-libpamac-aur
-pamac-aur
+# Pamac con soporte de Flatpak en la receta del AUR.
+snapd
+snapd-glib
+libpamac-full
+pamac-cli
+pamac-all
 
 # Navegador y launcher precompilados del AUR.
 brave-bin
