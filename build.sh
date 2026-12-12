@@ -25,6 +25,8 @@ bash "$ROOT/scripts/repo-has-desktop-chooser.sh" "$REPO_DIR" \
 bash "$ROOT/scripts/repo-has-compatible-calamares.sh" "$REPO_DIR" \
   || die "Calamares no coincide con la versión de KPMcore del repositorio. Reconstruye el repositorio local con ./scripts/build-local-repo.sh."
 
+bash "$ROOT/scripts/repo-has-pamac-flatpak.sh" "$REPO_DIR" || die "Falta el complemento Flatpak de Pamac. Ejecuta ./scripts/build-local-repo.sh."
+
 echo "==> Preparando el perfil en $PROFILE (partiendo de releng)"
 rm -rf "$PROFILE" "$WORK/mkarchiso"
 mkdir -p "$WORK" "$OUT"

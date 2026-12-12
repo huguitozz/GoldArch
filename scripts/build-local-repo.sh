@@ -99,6 +99,14 @@ procesar() {
     git clone --depth 1 "https://aur.archlinux.org/$pkg.git" "$BUILD/$pkg" || return 1
   fi
   [[ -f $BUILD/$pkg/PKGBUILD ]] || { echo "ERROR: $BUILD/$pkg no tiene PKGBUILD." >&2; return 1; }
+  if [[ $pkg == libpamac-aur ]]; then
+    # Activar el complemento en la receta del AUR antes de resolver dependencias.
+    sed -i 's/^ENABLE_FLATPAK=0$/ENABLE_FLATPAK=1/' "$BUILD/$pkg/PKGBUILD" || return 1
+    grep -qx 'ENABLE_FLATPAK=1' "$BUILD/$pkg/PKGBUILD" || {
+      echo "ERROR: revisa la opción Flatpak de libpamac-aur en el PKGBUILD." >&2
+      return 1
+    }
+  fi
   build_pkg "$pkg" || return 1
   if [[ $pkg == calamares ]]; then
     # El binario recién compilado sustituye a cualquier Calamares de la caché.

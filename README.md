@@ -20,7 +20,7 @@ Distribución basada en Arch Linux con KDE Plasma, pensada para uso diario y gam
 | Portátil / PC | Al instalar se detecta el tipo de equipo y se activan **TLP** y **`tlp-pd`** en portátiles. Puedes cambiar entre ahorro, equilibrado y rendimiento desde el icono de batería de KDE. En el primer inicio de sesión se pregunta de nuevo para confirmarlo. Se cambia cuando quieras con `goldarch-perfil laptop` o `goldarch-perfil desktop` |
 | Gaming | Steam, Lutris, Heroic Games Launcher, launcher oficial de Minecraft (Java Edition), Wine, GameMode, MangoHud, Gamescope, Vulkan 32 y 64 bits, `vm.max_map_count` alto |
 | NVIDIA | En el primer inicio detecta tarjetas compatibles y ofrece instalar `nvidia-open-dkms` para Zen. También se puede iniciar con `sudo goldarch-nvidia` |
-| Apps | LibreOffice (interfaz en español), Brave, Discord, Nautilus (explorador predeterminado), Foot, Konsole, Kate, Okular, Gwenview, Spectacle, **Pamac** (gestor gráfico: pacman y AUR; sin Snap), mpv |
+| Apps | LibreOffice (interfaz en español), Brave, Discord, Nautilus (explorador predeterminado), Foot, Konsole, Kate, Okular, Gwenview, Spectacle, **Pamac** (gestor gráfico: pacman, AUR y Flatpak), mpv |
 
 ## Instalación y actualizaciones
 
@@ -145,7 +145,7 @@ En el primer inicio del sistema instalado, GoldArch comprueba los dispositivos g
 Si algún PKGBUILD del AUR no empaqueta bien en contenedor, puedes poner una copia corregida en
 `local-aur/<nombre>/PKGBUILD`: `build-local-repo.sh` la usa en lugar del AUR. La receta local de Calamares habilita el módulo `packagechooser`. El script de contenedor reconstruye el repositorio local si su Calamares se compiló sin ese módulo.
 
-- Pamac en la ISO es **12.x** (`libpamac-aur` + `pamac-aur`). No uses `libpamac-flatpak` (11.7) con `pamac-cli` 12: Meson falla con *need pamac >=12.0 found 11.7.4*. Flatpak se incluye por separado. Para usar Flathub, configura el remoto en Flatpak.
+- Pamac en la ISO es **12.x** (`libpamac-aur` + `pamac-aur`). No uses `libpamac-flatpak` (11.7) con `pamac-cli` 12: Meson falla con *need pamac >=12.0 found 11.7.4*. GoldArch incluye Flathub en Plasma e Hyprland para Pamac y Discover. Al actualizar manualmente `libpamac-aur` desde el AUR, conserva `ENABLE_FLATPAK=1` en el PKGBUILD. La receta original desactiva el complemento.
 
 ## Si falla la construcción
 
