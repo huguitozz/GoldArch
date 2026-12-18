@@ -140,6 +140,8 @@ discover
 hyprland
 dux-shell
 greetd
+gnome-keyring
+libsecret
 dux-greeter-bin
 wtype
 grim
