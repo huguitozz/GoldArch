@@ -26,6 +26,21 @@ if autologin:
 Path("/etc/greetd/config.toml").write_text(config)
 
 
+# Desbloquea el llavero con la contraseña de greetd si se inicia sesión manualmente.
+pam = Path("/etc/pam.d/greetd")
+lines = pam.read_text().splitlines()
+for phase in ("auth", "session"):
+    for index, line in enumerate(lines):
+        fields = line.partition("#")[0].split()
+        if fields[:1] == [phase] and "pam_gnome_keyring.so" in fields:
+            if phase == "session" and "auto_start" not in fields:
+                lines[index] = line.replace("pam_gnome_keyring.so", "pam_gnome_keyring.so auto_start", 1)
+            break
+    else:
+        options = " auto_start" if phase == "session" else ""
+        lines.append(f"{phase} optional pam_gnome_keyring.so{options}")
+pam.write_text("\n".join(lines) + "\n")
+
 # El login arranca como greeter, antes de que exista una sesión de usuario.
 # Inicializa la caché que lee Dux sin enlazarla al directorio personal.
 cache = Path("/var/cache/dms-greeter")
